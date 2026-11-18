@@ -78,6 +78,7 @@ Don't bring these back without a new reason.
 | Hand cursor over photos | Removed right after adding it |
 | Instant fade back to dither | Too quick to sweep across photos and enjoy them |
 | Wiggles animating while dithered | Less alive than still-until-colored |
+| Kyle's handwriting (`fonts/MyHand/`) as the font for the whole site | Headings looked good, but small text was hard to read and bigger sizes didn't fit. The font is kept for a smaller part of the site later; the attempt is on the `handwriting-font` branch |
 | Light band coloring photos on phones | "Looks pretty awful". Replaced by tap only |
 | Headings on the fixed canvas on phones | Lagged badly when scrolling, see [rendering.md](rendering.md#the-scroll-lag-rule) |
 
