@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E1 riso · kyle pollina</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="alternatives.css">
+  <style>
+    /* Shared by the E mockups: D2's journal layout (sidebar, feed, solid titles, color photos) with no dithering.
+       site.css makes text transparent for dither.js, so these pages turn it back on */
+    body { color: var(--ink); background: var(--paper); }
+    #dither { display: none; }
+    .layout { max-width: 72rem; margin: 3em auto 0; display: grid; grid-template-columns: 19rem 1fr; gap: 4rem; align-items: start; }
+    .side { position: sticky; top: 2rem; }
+    .side h1 { margin: 0; text-align: left; font: 800 88px/0.95 Fraunces, serif; color: var(--ink); }
+    .side .prose { margin: 1.4em 0 0; font-size: 16px; line-height: 1.6; }
+    .side .links a { display: block; width: fit-content; }
+    .post { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1.5rem; padding-bottom: 3.5em; margin-bottom: 3.5em; border-bottom: 1px dotted var(--ink); }
+    .post:last-child { border-bottom: 0; }
+    .post .when.prose { margin: 0.9em 0 0; font-style: italic; font-size: 15px; line-height: 1.4; }
+    .post h2.prose { max-width: none; margin: 0; color: var(--ink); font: 800 clamp(36px, 4.5vw, 64px)/1 Fraunces, serif; padding-bottom: 0.1em; }
+    .post h2.prose a { text-decoration: none; }
+    .post h2.prose a:hover { background: none; text-decoration: underline; text-decoration-thickness: 2px; }
+    .post .body.prose { max-width: 38em; margin: 0.6em 0 0; }
+    .post .body p:first-child { margin-top: 0; }
+    .post .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1.4em; }
+    .post .shots > * { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; background: color-mix(in srgb, var(--ink) 10%, var(--paper)); }
+    .post .shots.cover > * { aspect-ratio: 3 / 4; object-position: top; }
+    .post .more.prose { margin: 1em 0 0; }
+    .post .more a + a { margin-left: 1.2em; }
+    .tag { border-radius: 999px; padding: 0 0.6em; }
+    footer.prose { color: var(--ink); }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; gap: 2.5em; }
+      .side { position: static; text-align: center; }
+      .side h1 { text-align: center; font-size: clamp(48px, 13vw, 80px); }
+      .side .links a { display: inline; margin: 0 0.4em; }
+      .post { grid-template-columns: 1fr; }
+      .post .when.prose { margin: 0 0 0.4em; }
+    }
+    @media (max-width: 640px) {
+      .post .shots, .post .shots.cover { grid-template-columns: 1fr 1fr; }
+      .post .shots > :nth-child(3) { display: none; }
+    }
+
+    /* E1 riso: Risograph print: two inks, fluorescent pink and blue, printed slightly out of register on warm paper with a fine grain. The name is two overlapping copies; photos get a pink offset shadow on hover */
+    :root { --paper: #fbf3e6; --ink: #2f3a8f; --pink: #ff5c9d; --yellow: #ffd23f; --blend: multiply; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #1c1b33; --ink: #c9cfff; --pink: #ff7ab2; --yellow: #ffd95e; --blend: screen; } }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: 0.35; mix-blend-mode: var(--blend); z-index: 5; }
+    .side h1.riso { position: relative; color: var(--ink); mix-blend-mode: var(--blend); }
+    .side h1.riso span { position: absolute; inset: 0; color: var(--pink); transform: translate(5px, 4px); mix-blend-mode: var(--blend); }
+    .side .prose a { text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+    .side .prose a:hover, .feed .more a:hover { background: var(--pink); color: var(--paper); }
+    .post .when.prose { color: var(--pink); }
+    .tag { background: var(--yellow); color: #2f3a8f; border-color: transparent; }
+    .post h2.prose a:hover { color: var(--pink); }
+    .post .shots > * { transition: box-shadow .25s, transform .25s; }
+    .post .shots > *:hover { box-shadow: 6px 6px 0 var(--pink); transform: translate(-3px, -3px); }
+    .post { border-bottom: 2px dashed color-mix(in srgb, var(--pink) 60%, transparent); }
+  </style>
+</head>
+
+<body>
+  <main class="layout">
+    <aside class="side">
+      
+      <h1 class="riso"><span aria-hidden="true">kyle pollina</span>kyle pollina</h1>
+      <div class="prose">
+        <p>I photograph wildlife, garden a bit, and write programs. Chicago, Illinois.</p>
+        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a><a href="photography.html">all photographs</a><a href="apps.html">all apps</a></p>
+        <p>kylepollina [at] gmail</p>
+      </div>
+    </aside>
+
+    <div class="feed">
+      <article class="post">
+        <p class="when prose">dec 2026<br><span class="tag a">project</span></p>
+        <div>
+          <h2 class="prose"><a href="https://www.pollina.dev/wholeearth/">whole earth clippings</a></h2>
+          <div class="body prose"><p>Pictures and writing clipped from 147 scanned Whole Earth magazines, sorted into a site you can wander. The books the magazines reviewed have their own shelf.</p></div>
+          <div class="shots cover"><img src="https://whole-earth-clippings.fly.dev/wholeearth/media/pages/1977-09-coevolution-quarterly-fall/p001.webp" alt="Cover of CoEvolution Quarterly, fall 1977" loading="lazy"><img src="https://whole-earth-clippings.fly.dev/wholeearth/media/pages/1995-06-review-summer/p001.webp" alt="Cover of Whole Earth Review, summer 1995" loading="lazy"><img src="https://whole-earth-clippings.fly.dev/wholeearth/media/pages/1971-01-difficult-but-possible-supplement/p001.webp" alt="Cover of a Whole Earth Catalog supplement, January 1971" loading="lazy"></div>
+          <p class="more prose"><a href="https://www.pollina.dev/wholeearth/">the clippings →</a><a href="https://www.pollina.dev/wholeearth/books">the books →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">nov 2026<br><span class="tag b">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://www.pollina.dev/flyer-calendar/">flyers</a></h2>
+          <div class="body prose"><p>Take a photo of a flyer, and the event lands on your calendar. Runs quietly from the menu bar.</p></div>
+          <p class="more prose"><a href="https://www.pollina.dev/flyer-calendar/">pollina.dev/flyer-calendar →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">nov 2026<br><span class="tag b">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://www.pollina.dev/stackies/">stackies</a></h2>
+          <div class="body prose"><p>Small sticky notes for your desktop, with checklists and focus timers. No accounts, no cloud.</p></div>
+          <p class="more prose"><a href="https://www.pollina.dev/stackies/">pollina.dev/stackies →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">oct 2026<br><span class="tag b">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://getkaleido.app/">kaleido</a></h2>
+          <div class="body prose"><p>Reimagine your photos. Turn them into a digital kaleidoscope wallpaper.</p></div>
+          <div class="shots"><video src="photography/kaleido/compare-dahlia.mp4" poster="photography/kaleido/compare-dahlia-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a dahlia photo"></video><video src="photography/kaleido/compare-grevillea.mp4" poster="photography/kaleido/compare-grevillea-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a grevillea photo"></video><video src="photography/kaleido/compare-trees.mp4" poster="photography/kaleido/compare-trees-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a photo of autumn trees"></video></div>
+          <p class="more prose"><a href="https://getkaleido.app/">getkaleido.app →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">sep 2026<br><span class="tag c">photos</span></p>
+        <div>
+          <h2 class="prose"><a href="photography/stereogram.html">stereogram</a></h2>
+          <div class="body prose"><p>Building a stereo adapter for my camera, and some custom software to animate the images.</p></div>
+          <div class="shots"><img src="photography/stereogram/dsc06188-wiggle.webp" alt="A pink rose, wiggling in 3D" loading="lazy"><img src="photography/stereogram/img_1383.jpg" alt="The mount on a Sony camera" loading="lazy"><img src="photography/stereogram/dsc06276-wiggle.webp" alt="Purple and yellow flowers, wiggling in 3D" loading="lazy"></div>
+          <p class="more prose"><a href="photography/stereogram.html">see the whole album →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">ongoing<br><span class="tag c">photos</span></p>
+        <div>
+          <h2 class="prose"><a href="photography.html">favorites</a></h2>
+          <div class="body prose"><p>The photos I keep coming back to.</p></div>
+          <div class="shots"><img src="photography/favorites/dsc04500.jpg" alt="A favorite photo" loading="lazy"><img src="photography/favorites/dsc05300.jpg" alt="A favorite photo" loading="lazy"><img src="photography/favorites/dsc06120.jpg" alt="A favorite photo" loading="lazy"></div>
+          <p class="more prose"><a href="photography.html">all photographs →</a><a href="https://www.instagram.com/kylepollina/">instagram →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">sep 2021<br><span class="tag b">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://github.com/kylepollina/objexplore">objexplore</a></h2>
+          <div class="body prose"><p>An interactive explorer for Python objects, right in your terminal. Use it while debugging, or to find your way around a new library.</p></div>
+          <p class="more prose"><a href="https://github.com/kylepollina/objexplore">github.com/kylepollina/objexplore →</a></p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="prose">pollina.dev</footer>
+  <p class="prose switcher">E: <a href="home-d2.html">D2 one accent</a><a href="home-e1.html" aria-current="page">E1 riso</a><a href="home-e2.html">E2 aurora</a><a href="home-e3.html">E3 color blocks</a><a href="home-e4.html">E4 pastel glass</a><a href="index.html">today</a></p>
+</body>
+
+</html>
