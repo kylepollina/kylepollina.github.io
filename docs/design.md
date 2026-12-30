@@ -32,7 +32,7 @@ The theme follows the system setting. These colors live in two places that must 
 
 ## Page anatomy
 
-**The journal (Dec 2026), on every page.** The home page shows everything; the others show part of it. Chosen for the home page as a journal, so visitors see what Kyle makes without clicking through. Chosen over an index, a tile grid and pastel versions; the mockups are on the `home-alternatives` branch.
+**The journal (Dec 2026), on every page.** The home page shows everything; the others show part of it. Chosen for the home page as a journal, so visitors see what Kyle makes without clicking through. Chosen over an index, a tile grid and pastel versions; the mockups (home-a to home-e4.html) are in git history, at commit 163b90e.
 
 - **Left column:** the name in dots, links to the site's pages, a line about Kyle, and links to github and instagram only (no email for now). On wide screens it's sticky, so the name stays in view while the feed scrolls. Its dots are drawn in a canvas inside the `h1`, so it doesn't trail.
 - **Right column, the feed:** one post per project, app or album, newest first. Each post has a date and a small type tag (project, app, photos) in the margin, a solid Fraunces title, a few lines, sometimes three photos, and links out.
