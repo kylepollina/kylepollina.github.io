@@ -68,6 +68,18 @@ If a new element looks like it's sliding around while scrolling, this is the cau
 
 Browsers may stop animating an image hidden under a canvas. We tried dithering every frame from sprite sheets to work around that, then dropped it when still-until-colored turned out to look better. The frame sheets aren't needed.
 
+## Page options for dither.js
+
+Set on `<canvas id="dither">`; all off by default, so pages without them are unchanged.
+
+- `data-quiet="selector"`: those areas are plain paper, like prose: no texture, glow or mouse trail, and the trail fades out in about 0.2s while the mouse is in one. The home page uses `.feed`.
+- `data-quiet-full`: stretch each quiet area to the window's full height and right edge. Skipped when the area starts in the left quarter of the window (phones), where it would cover everything.
+- `data-quiet-edge="hard"`: stop the texture right at the edge instead of fading it.
+- `data-grain`: scale the paper texture (1 as usual, 0 for none).
+- `data-ink-light`, `data-ink-dark`, `data-paper-light`, `data-paper-dark` (`"r,g,b"`): recolor the dots and paper. Keep the page's `--ink` and `--paper` in step.
+
+Any `.prose` clears the texture around itself, so a full-width text block on a page with a textured side (like a centered footer) cuts a box into it.
+
 ## Numbers kept in two places
 
 - Colors: `site.css` and `THEMES` in `dither.js`.
