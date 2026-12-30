@@ -10,53 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
-  <style>
-    /* A journal: the name and a line about me on the left, everything I've made or photographed on the right,
-       newest first. The left is the dithered surface; the feed is plain paper (data-quiet on the canvas), with
-       solid titles and photos in color. See docs/design.md */
-    .layout { max-width: 72rem; margin: 3em auto 0; display: grid; grid-template-columns: 19rem 1fr; gap: 4rem; align-items: start; }
-    .side { padding-top: 0.5em; }
-    /* The name stays in view while the feed scrolls. Its dots are drawn in a canvas inside the h1, so they move with it */
-    @media (min-width: 861px) { .side { position: sticky; top: 3em; } }
-    .side h1 { margin: 0; text-align: left; font-size: 88px; line-height: 0.95; }
-    .side .prose { margin: 1.4em 0 0; font-size: 16px; line-height: 1.6; }
-    .side .links a { display: block; }
-    .post { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1.5rem; padding-bottom: 3.5em; margin-bottom: 3.5em; border-bottom: 1px dotted var(--ink); }
-    .post:last-child { border-bottom: 0; }
-    .post .when.prose { margin: 0.9em 0 0; font-style: italic; font-size: 15px; line-height: 1.4; }
-    .post h2.prose { max-width: none; margin: 0; color: var(--ink); font: 800 clamp(36px, 4.5vw, 64px)/1 Fraunces, serif; padding-bottom: 0.1em; }
-    .post h2.prose a { text-decoration: none; }
-    .post h2.prose a:hover { background: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
-    .post .body.prose { max-width: 38em; margin: 0.6em 0 0; }
-    .post .body p:first-child { margin-top: 0; }
-    .post .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1.4em; }
-    .post .shots > * { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
-    .post .shots.cover > * { aspect-ratio: 3 / 4; object-position: top; }
-    .post .more.prose { margin: 1em 0 0; }
-    .post .more a + a { margin-left: 1.2em; }
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; gap: 2.5em; }
-      .side { text-align: center; }
-      .side h1 { text-align: center; font-size: clamp(48px, 13vw, 80px); }
-      .side .links a { display: inline; margin: 0 0.4em; }
-      .post { grid-template-columns: 1fr; }
-      .post .when.prose { margin: 0 0 0.4em; }
-    }
-    @media (max-width: 640px) {
-      .post .shots, .post .shots.cover { grid-template-columns: 1fr 1fr; }
-      .post .shots > :nth-child(3) { display: none; }
-    }
-
-    /* One warm accent: tags, dates, links and a title's hover turn rust. The left column stays two-tone */
-    .tag { display: inline-block; padding: 0 0.4em; border: 1px solid; font-size: 13px; line-height: 1.5; font-style: normal; vertical-align: 0.15em; }
-    :root { --accent: #b4471f; }
-    @media (prefers-color-scheme: dark) { :root { --accent: #e5895a; } }
-    .feed .tag { color: var(--accent); border-color: var(--accent); }
-    .feed .when { color: var(--accent); }
-    .feed .more a, .side .prose a { color: var(--accent); }
-    .post h2.prose a:hover { color: var(--accent); }
-    .feed .more a:hover, .side .prose a:hover { background: var(--accent); color: var(--paper); }
-  </style>
+  <link rel="stylesheet" href="journal.css">
 </head>
 
 <body>
@@ -64,6 +18,7 @@
   <main class="layout">
     <aside class="side">
       <h1>kyle pollina</h1>
+      <p class="pages prose"><span aria-current="page">home</span><a href="photography.html">photography</a></p>
       <div class="prose">
         <p>I photograph wildlife, garden a bit, and write programs. Chicago, Illinois.</p>
         <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
@@ -112,15 +67,6 @@
           <div class="body prose"><p>Building a stereo adapter for my camera, and some custom software to animate the images.</p></div>
           <div class="shots"><img src="photography/stereogram/dsc06188-wiggle.webp" alt="A pink rose, wiggling in 3D" loading="lazy"><img src="photography/stereogram/img_1383.jpg" alt="The mount on a Sony camera" loading="lazy"><img src="photography/stereogram/dsc06276-wiggle.webp" alt="Purple and yellow flowers, wiggling in 3D" loading="lazy"></div>
           <p class="more prose"><a href="photography/stereogram.html">see the whole album →</a></p>
-        </div>
-      </article>
-      <article class="post">
-        <p class="when prose">ongoing<br><span class="tag">photos</span></p>
-        <div>
-          <h2 class="prose"><a href="photography.html">favorites</a></h2>
-          <div class="body prose"><p>The photos I keep coming back to.</p></div>
-          <div class="shots"><img src="photography/favorites/dsc04500.jpg" alt="A favorite photo" loading="lazy"><img src="photography/favorites/dsc05300.jpg" alt="A favorite photo" loading="lazy"><img src="photography/favorites/dsc06120.jpg" alt="A favorite photo" loading="lazy"></div>
-          <p class="more prose"><a href="photography.html">all photographs →</a><a href="https://www.instagram.com/kylepollina/">instagram →</a></p>
         </div>
       </article>
       <article class="post">
