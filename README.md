@@ -12,7 +12,7 @@ npm run serve                         # serve.py on http://localhost:8500, with 
 
 ## Layout
 
-- `index.html`, `about.html`, `photography.html`, `apps.html`, `photography/` — hand-written pages, drawn by `dither.js` and `photos.js` with `site.css`
+- `index.html`, `photography.html`, `apps.html`, `photography/` — hand-written pages in the journal layout (`journal.css`), with `site.css` and `dither.js`
 - `fonts/`, `favicon.png` — shared with the old site
 - `docs/` — specs for the look, the rendering and adding albums
 - `scripts/favorites.py` — updates `photography/favorites/` from the hearted photos in Apple Photos, for the photography page

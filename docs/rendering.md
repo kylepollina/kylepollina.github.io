@@ -9,7 +9,7 @@ How the dithered pages work, the constraints that shaped them, and how to test t
 | `site.css` | Shared styles, colors, prose and photo rules |
 | `dither.js` | The page surface: headings, paper, band, trail |
 | `photos.js` | Each `figure.photo`: dither, color, video |
-| `index.html`, `about.html`, `photography.html`, `apps.html` | Hand-written pages in the root |
+| `index.html`, `photography.html`, `apps.html` | Hand-written pages in the root, sharing `journal.css` |
 | `photography/*.html` | Album pages, loading `../site.css` and friends |
 
 These pages are not built. `old-site/build_site.py` skips `content/index.md` and `content/about.md` (`HAND_WRITTEN`) so it can't overwrite them, so those two sources are dead. It still builds `writing/`, `interactive/` and `research/` in the old style.
@@ -67,6 +67,18 @@ If a new element looks like it's sliding around while scrolling, this is the cau
 - **Other sites' images:** these need CORS and `crossorigin="anonymous"`. Without them the canvas can't read the pixels, so the real photo just shows.
 
 Browsers may stop animating an image hidden under a canvas. We tried dithering every frame from sprite sheets to work around that, then dropped it when still-until-colored turned out to look better. The frame sheets aren't needed.
+
+## Page options for dither.js
+
+Set on `<canvas id="dither">`; all off by default, so pages without them are unchanged.
+
+- `data-quiet="selector"`: those areas are plain paper, like prose: no texture, glow or mouse trail, and the trail fades out in about 0.2s while the mouse is in one. The home page uses `.feed`.
+- `data-quiet-full`: stretch each quiet area to the window's full height and right edge. Skipped when the area starts in the left quarter of the window (phones), where it would cover everything.
+- `data-quiet-edge="hard"`: stop the texture right at the edge instead of fading it.
+- `data-grain`: scale the paper texture (1 as usual, 0 for none).
+- `data-ink-light`, `data-ink-dark`, `data-paper-light`, `data-paper-dark` (`"r,g,b"`): recolor the dots and paper. Keep the page's `--ink` and `--paper` in step.
+
+Any `.prose` clears the texture around itself, so a full-width text block on a page with a textured side (like a centered footer) cuts a box into it.
 
 ## Numbers kept in two places
 

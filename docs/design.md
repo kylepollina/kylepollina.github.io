@@ -4,15 +4,15 @@ What the site should look and feel like, and the calls already made. Read this b
 
 ## The idea
 
-The whole site is one living, two-tone dithered surface, not a fun home page with static pages behind it. The dither is the identity: if a new page doesn't feel like it belongs to the home page, it isn't done.
+Every page is the same journal (Dec 2026): a dithered left column with the name, and a plain feed of posts on the right. The dither is the identity, kept to the name and the left column. Photos are shown in color. If a new page doesn't feel like it belongs to the home page, it isn't done.
 
 ## Principles
 
-1. **Everything shares one surface.** Same paper, ink, dots and light band on every page.
+1. **Everything shares one surface.** Same paper, ink, dots and light band on every page, and the same journal layout (`journal.css`).
 2. **Dither is for looking; real text is for reading.** Headings are drawn in dots. Anything a person actually reads is solid HTML text.
 3. **Nothing may trail the scroll.** A canvas fixed to the window repaints after the page moves. Whatever sits on it next to real content looks broken. This has decided more than any other rule, see [rendering.md](rendering.md#the-scroll-lag-rule).
-4. **Color is the reward.** Photos rest in two tones and come alive when you reach for them.
-5. **Movement means alive.** Wiggles and videos are still while dithered and move only in color. The change from still to moving is the effect.
+4. **Photos are in color.** Since Dec 2026 no page dithers its photos; the dots belong to the left column. (Before, photos rested in two tones and came to color on hover: `photos.js`, now unused.)
+5. **Movement means alive.** Wiggles and Kaleido's videos play on their own.
 6. **Still layouts, interesting shapes.** Variety comes from the shapes of the photos, not from tilting, scrolling sideways or moving them around.
 7. **The same rule for every album.** Whatever we decide for one page applies to all of them.
 
@@ -25,28 +25,38 @@ The whole site is one living, two-tone dithered surface, not a fun home page wit
 
 The theme follows the system setting. These colors live in two places that must match: `site.css` and `THEMES` in `dither.js`. The paper's fade toward the bottom of the window is the same strength in both themes (`grain`).
 
-- **Headings:** Fraunces 800, drawn in dots with a soft glow, and centered.
-- **Reading text:** IBM Plex Mono, solid ink, 18px (16px on phones), in a centered column 36em wide. Text inside the column stays left-aligned, except on album pages, where it's centered.
+- **Headings:** the name is Fraunces 800 drawn in dots with a soft glow. Post titles are solid Fraunces 800.
+- **Reading text:** IBM Plex Mono, solid ink, 18px (16px on phones), left-aligned in the feed, at most 38em wide.
 - **Date lines:** IBM Plex Mono italic, 16px, solid.
-- **Dots:** 2px on subpages, 3px on the home page, 1.5px and 2px on phones. Always a whole number of device pixels.
+- **Dots:** 2px (1.5px on phones). Always a whole number of device pixels.
 
 ## Page anatomy
 
-**Home:** the name fills the window, with a row of links directly under it. "about" is pinned to the right edge. When the links don't all fit on one line, they stack down the left instead, rather than leaving one stranded. The page doesn't scroll.
+**The journal (Dec 2026), on every page.** The home page shows everything; the others show part of it. Chosen for the home page as a journal, so visitors see what Kyle makes without clicking through. Chosen over an index, a tile grid and pastel versions; the mockups (home-a to home-e4.html) are in git history, at commit 163b90e.
 
-**Subpages:** a back link at the top left, then a centered heading over a centered column. With or without prose, every subpage is laid out this way.
+- **Left column:** the name in dots, links to the site's pages, a line about Kyle, and links to github and instagram only (no email for now). On wide screens it's sticky, so the name stays in view while the feed scrolls. Its dots are drawn in a canvas inside the `h1`, so it doesn't trail.
+- **Right column, the feed:** one post per project, app or album, newest first. Each post has a date and a small type tag (project, app, photos) in the margin, a solid Fraunces title, a few lines, sometimes three photos, and links out.
+- **The feed is plain paper.** The canvas has `data-quiet=".feed" data-quiet-full`, so the texture, glow and mouse trail stay on the left and fade out softly toward the feed, and the trail fades fast once the mouse moves into the feed. The paper textures behind many small text blocks were what clashed.
+- **Photos on the home page are in full color**, with no dither. Kaleido's videos play on their own.
+- **One accent color**, rust (`#b4471f` light, `#e5895a` dark), for tags, dates, links and title hover. Everything else is ink and paper.
+- **No full-width reading text on this page** (like a centered footer): dither.js clears the texture around every `.prose`, which cut a box into the left column.
+- On phones it's one column, the name on top, and the texture behaves as on other pages.
 
-**Photography page**, top to bottom:
+**Home:** every post: projects, apps and albums.
 
-1. The heading.
-2. A favorites grid: random photos, random crop, and one of three layouts that fill the grid exactly. It's different on every load, and doesn't move once loaded.
-3. Album previews, newest first. Each has a centered title, a date line, a short description, its photos, and "see the whole album →". Previews use `mosaic` (mixed sizes).
+**Photography:** the favorites wall at the top (a few favorites at random, in one of three layouts that fill 6 columns and 4 rows exactly, cropped somewhere random, different on every load), then album posts, newest first. An album post has a few lines, a `mosaic` of about eight photos (wide, tall and big spots), and "see the whole album →".
 
-**Apps page:** the heading, then a section per app, newest first: a centered title linking to the app's own site, a date line, a short description, a few photos, and a link out. Leave the photos out for an app that only has screenshots (like Stackies), since those aren't nice pictures. The full story lives on the app's site, not here.
+**Apps:** only the app posts, the same as on the home page. Leave photos out for an app that only has screenshots (like Stackies), since those aren't nice pictures. The full story lives on the app's site.
 
-**Album pages:** a back link to photography, then the title, date and text, then every photo. The layout can suit the album, like the titled sections on stereogram.
+**No about page** (deleted Dec 2026): the left column says who Kyle is. The font credits went with it.
 
-## How photos behave
+**Album pages** (like `photography/stereogram.html`): the album's intro as the first post, then each part of the album as a post with a smaller title ("part 1" in the margin) and its photos at their own shapes, in grids of two, three or four.
+
+**Pages links:** under the name on every page: home, photography, apps. No about link: the left column already says who Kyle is. The page you're on is rust with a dot and isn't a link. On an album page, photography is marked but stays a link. The name links home.
+
+## How photos behaved (until Dec 2026)
+
+Kept for reference: `photos.js` is no longer loaded by any page.
 
 | Action | What happens |
 |---|---|
@@ -79,6 +89,9 @@ Don't bring these back without a new reason.
 | Instant fade back to dither | Too quick to sweep across photos and enjoy them |
 | Wiggles animating while dithered | Less alive than still-until-colored |
 | Kyle's handwriting (`fonts/MyHand/`) as the font for the whole site | Headings looked good, but small text was hard to read and bigger sizes didn't fit. The font is kept for a smaller part of the site later; the attempt is on the `handwriting-font` branch |
+| Full-window name on the home page, linking out to subpages | Didn't show who Kyle is or what Kyle makes without clicking through. Replaced by the journal (Dec 2026) |
+| Dithered titles in the home feed, and paper texture behind it | The texture's plain patches around each block of text clashed with the dots. The feed is plain paper with solid titles |
+| A favorites post in the home feed | Kyle didn't want it there. The favorites wall stays at the top of the photography page |
 | Light band coloring photos on phones | "Looks pretty awful". Replaced by tap only |
 | Headings on the fixed canvas on phones | Lagged badly when scrolling, see [rendering.md](rendering.md#the-scroll-lag-rule) |
 

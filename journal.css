@@ -1,0 +1,86 @@
+/* The journal layout shared by the home page and the photography page: the name, a few links and a line about me
+   on the left, posts on the right, newest first. The left is the dithered surface; the feed is plain paper
+   (data-quiet on the canvas), with solid titles and photos in color. See docs/design.md */
+.layout { max-width: 72rem; margin: 3em auto 0; display: grid; grid-template-columns: 19rem 1fr; gap: 4rem; align-items: start; }
+.side { padding-top: 0.5em; }
+/* The name stays in view while the feed scrolls. Its dots are drawn in a canvas inside the h1, so they move with it */
+@media (min-width: 861px) { .side { position: sticky; top: 3em; } }
+.side h1 { margin: 0; text-align: left; font-size: 88px; line-height: 0.95; }
+.side .prose { margin: 1.4em 0 0; font-size: 16px; line-height: 1.6; }
+.side .links a { display: block; }
+
+/* The site's pages, right under the name. The one you're on is marked and isn't a link */
+.side .pages.prose { margin-top: 1em; font-size: 16px; }
+.side .pages a, .side .pages span { margin-right: 0.9em; white-space: nowrap; }
+.side .pages a { color: var(--ink); }
+.side .pages span, .side .pages a.here { color: var(--accent); }
+.side .pages span::before, .side .pages a.here::before { content: "● "; font-size: 0.6em; vertical-align: 0.25em; }
+/* On a page inside a section (an album), that section's link is marked but still a link */
+.side .pages a.here:hover { background: var(--accent); color: var(--paper); }
+
+/* Album pages: parts of an album are posts with a smaller title, and photos at their own shapes */
+.post h3.prose { max-width: none; margin: 0 0 0.2em; color: var(--ink); font: 800 clamp(28px, 3vw, 40px)/1.1 Fraunces, serif; }
+.post .photos { display: grid; gap: 10px; margin: 1.2em 0 2em; }
+.post .photos:last-child { margin-bottom: 0; }
+.post .photos img { display: block; width: 100%; height: auto; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+.post .photos.two { grid-template-columns: repeat(2, 1fr); }
+.post .photos.three { grid-template-columns: repeat(3, 1fr); }
+.post .photos.four { grid-template-columns: repeat(4, 1fr); align-items: start; }
+.post .photos.tall { grid-template-columns: repeat(3, 1fr); }
+.post .photos + .body.prose { margin-top: 0; }
+
+.post { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1.5rem; padding-bottom: 3.5em; margin-bottom: 3.5em; border-bottom: 1px dotted var(--ink); }
+.post:last-child { border-bottom: 0; }
+.post .when.prose { margin: 0.9em 0 0; font-style: italic; font-size: 15px; line-height: 1.4; }
+.post h2.prose { max-width: none; margin: 0; color: var(--ink); font: 800 clamp(36px, 4.5vw, 64px)/1 Fraunces, serif; padding-bottom: 0.1em; }
+.post h2.prose a { text-decoration: none; }
+.post h2.prose a:hover { background: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+.post .body.prose { max-width: 38em; margin: 0.6em 0 0; }
+.post .body p:first-child { margin-top: 0; }
+.post .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1.4em; }
+.post .shots > * { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+.post .shots.cover > * { aspect-ratio: 3 / 4; object-position: top; }
+/* The favorites wall at the top of the photography page: a few favorites at random, in one of a few layouts that
+   fill 6 columns and 4 rows exactly, cropped somewhere random. Different on every load */
+.favorites { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(60px, 7vw, 110px); gap: 10px; margin: 0.6em 0 3.5em; padding-bottom: 3.5em; border-bottom: 1px dotted var(--ink); }
+.favorites img { grid-column: var(--col); grid-row: var(--row); width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+@media (max-width: 640px) {
+  .favorites { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 30vw; gap: 8px; }
+  .favorites img { grid-column: auto; grid-row: auto; }
+  .favorites img:first-child { grid-column: span 2; grid-row: span 2; }
+  .favorites img:nth-child(n + 6) { display: none; }
+}
+/* More photos, mixed sizes: wide ones span two columns, tall ones two rows */
+.post .shots.mosaic { grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(90px, 11vw, 160px); grid-auto-flow: dense; }
+.post .shots.mosaic > * { aspect-ratio: auto; }
+.post .shots.mosaic .wide { grid-column: span 2; }
+.post .shots.mosaic .tall { grid-row: span 2; }
+.post .shots.mosaic .big { grid-column: span 2; grid-row: span 2; }
+.post .more.prose { margin: 1em 0 0; }
+.post .more a + a { margin-left: 1.2em; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 2.5em; }
+  .side { text-align: center; }
+  .side h1 { text-align: center; font-size: clamp(48px, 13vw, 80px); }
+  .side .links a { display: inline; margin: 0 0.4em; }
+  .side .pages a, .side .pages span { margin: 0 0.55em; }
+  .post { grid-template-columns: 1fr; }
+  .post .when.prose { margin: 0 0 0.4em; }
+}
+@media (max-width: 640px) {
+  .post .shots, .post .shots.cover { grid-template-columns: 1fr 1fr; }
+  .post .shots:not(.mosaic) > :nth-child(3) { display: none; }
+  .post .shots.mosaic { grid-auto-rows: 30vw; }
+  .post .photos.three, .post .photos.four, .post .photos.tall { grid-template-columns: repeat(2, 1fr); }
+  .post .photos.two { grid-template-columns: 1fr; }
+}
+
+/* One warm accent: tags, dates, links and a title's hover turn rust. The left column stays two-tone */
+.tag { display: inline-block; padding: 0 0.4em; border: 1px solid; font-size: 13px; line-height: 1.5; font-style: normal; vertical-align: 0.15em; }
+:root { --accent: #b4471f; }
+@media (prefers-color-scheme: dark) { :root { --accent: #e5895a; } }
+.feed .tag { color: var(--accent); border-color: var(--accent); }
+.feed .when { color: var(--accent); }
+.feed .more a, .side .links a { color: var(--accent); }
+.post h2.prose a:hover { color: var(--accent); }
+.feed .more a:hover, .side .prose a:hover { background: var(--accent); color: var(--paper); }

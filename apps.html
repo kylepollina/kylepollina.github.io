@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
@@ -6,115 +6,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>apps · kyle pollina</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <!-- Fraunces, SIL Open Font License: https://fonts.google.com/specimen/Fraunces -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
-  <style>
-    /* Each app is a title, a line of when and what it is, a few lines about it, a few photos if it has nice ones, and a link to its site */
-    .app {
-      max-width: 72rem;
-      margin: 7em auto 0;
-    }
-    .app header {
-      text-align: center;
-    }
-    .app h2 {
-      margin: 0;
-      font: 800 clamp(40px, 7vw, 96px)/1 Fraunces, serif;
-      padding-bottom: 0.2em;
-    }
-    .app .prose {
-      margin: 1.2em auto 0;
-    }
-    .app .visit {
-      max-width: none;
-      margin: 1.2em 0 0;
-      text-align: right;
-    }
-    .three {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 2.5em;
-    }
-    .three .photo {
-      aspect-ratio: 1;
-    }
-    /* Only a few here, so they keep moving as long as stills keep their color */
-    .photo:not(:hover, .open):has(video, img[src$=".webp"], img[src$=".gif"]) canvas {
-      transition-delay: 10s;
-    }
-
-    @media (max-width: 760px) {
-      .app {
-        margin-top: 5em;
-      }
-      .three {
-        gap: 8px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="journal.css">
 </head>
 
 <body>
-  <canvas id="dither"></canvas>
-  <nav><a href="index.html">← kyle pollina</a></nav>
-  <main>
-    <h1>apps</h1>
-
-    <section class="app">
-      <header>
-        <h2><a href="https://www.pollina.dev/flyer-calendar/">flyers</a></h2>
-        <p class="meta prose">november 2026 · an app for macOS</p>
-      </header>
+  <!-- The same journal as the home page, with only the apps, newest first -->
+  <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
+  <main class="layout">
+    <aside class="side">
+      <h1><a href="index.html">kyle pollina</a></h1>
+      <p class="pages prose"><a href="index.html">home</a><a href="photography.html">photography</a><span aria-current="page">apps</span></p>
       <div class="prose">
-        <p>Take a photo of a flyer, and the event lands on your calendar. Runs quietly from the menu bar.</p>
+        <p>I photograph wildlife, garden a bit, and write programs. Chicago, Illinois.</p>
+        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
       </div>
-      <p class="prose visit"><a href="https://www.pollina.dev/flyer-calendar/">pollina.dev/flyer-calendar →</a></p>
-    </section>
+    </aside>
 
-    <section class="app">
-      <header>
-        <h2><a href="https://www.pollina.dev/stackies/">stackies</a></h2>
-        <p class="meta prose">november 2026 · an app for macOS</p>
-      </header>
-      <div class="prose">
-        <p>Small sticky notes for your desktop, with checklists and focus timers. No accounts, no cloud.</p>
-      </div>
-      <p class="prose visit"><a href="https://www.pollina.dev/stackies/">pollina.dev/stackies →</a></p>
-    </section>
-
-    <section class="app">
-      <header>
-        <h2><a href="https://getkaleido.app/">kaleido</a></h2>
-        <p class="meta prose">october 2026 · an app for macOS</p>
-      </header>
-      <div class="prose">
-        <p>Reimagine your photos. Turn them into a digital kaleidoscope wallpaper.</p>
-      </div>
-      <div class="three">
-        <figure class="photo"><img src="photography/kaleido/compare-dahlia-poster.jpg" alt="Kaleido playing a dahlia photo" loading="lazy"><video src="photography/kaleido/compare-dahlia.mp4" muted loop playsinline preload="none"></video></figure>
-        <figure class="photo"><img src="photography/kaleido/compare-grevillea-poster.jpg" alt="Kaleido playing a grevillea photo" loading="lazy"><video src="photography/kaleido/compare-grevillea.mp4" muted loop playsinline preload="none"></video></figure>
-        <figure class="photo"><img src="photography/kaleido/compare-trees-poster.jpg" alt="Kaleido playing a photo of autumn trees" loading="lazy"><video src="photography/kaleido/compare-trees.mp4" muted loop playsinline preload="none"></video></figure>
-      </div>
-      <p class="prose visit"><a href="https://getkaleido.app/">getkaleido.app →</a></p>
-    </section>
-
-    <section class="app">
-      <header>
-        <h2><a href="https://github.com/kylepollina/objexplore">objexplore</a></h2>
-        <p class="meta prose">september 2021 · a Python app for the terminal</p>
-      </header>
-      <div class="prose">
-        <p>An interactive explorer for Python objects, right in your terminal. Use it while debugging, or to find your way around a new library.</p>
-      </div>
-      <p class="prose visit"><a href="https://github.com/kylepollina/objexplore">github.com/kylepollina/objexplore →</a></p>
-    </section>
+    <div class="feed">
+      <article class="post">
+        <p class="when prose">nov 2026<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://www.pollina.dev/flyer-calendar/">flyers</a></h2>
+          <div class="body prose"><p>Take a photo of a flyer, and the event lands on your calendar. Runs quietly from the menu bar.</p></div>
+          <p class="more prose"><a href="https://www.pollina.dev/flyer-calendar/">pollina.dev/flyer-calendar →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">nov 2026<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://www.pollina.dev/stackies/">stackies</a></h2>
+          <div class="body prose"><p>Small sticky notes for your desktop, with checklists and focus timers. No accounts, no cloud.</p></div>
+          <p class="more prose"><a href="https://www.pollina.dev/stackies/">pollina.dev/stackies →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">oct 2026<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://getkaleido.app/">kaleido</a></h2>
+          <div class="body prose"><p>Reimagine your photos. Turn them into a digital kaleidoscope wallpaper.</p></div>
+          <div class="shots"><video src="photography/kaleido/compare-dahlia.mp4" poster="photography/kaleido/compare-dahlia-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a dahlia photo"></video><video src="photography/kaleido/compare-grevillea.mp4" poster="photography/kaleido/compare-grevillea-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a grevillea photo"></video><video src="photography/kaleido/compare-trees.mp4" poster="photography/kaleido/compare-trees-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a photo of autumn trees"></video></div>
+          <p class="more prose"><a href="https://getkaleido.app/">getkaleido.app →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">sep 2021<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://github.com/kylepollina/objexplore">objexplore</a></h2>
+          <div class="body prose"><p>An interactive explorer for Python objects, right in your terminal. Use it while debugging, or to find your way around a new library.</p></div>
+          <p class="more prose"><a href="https://github.com/kylepollina/objexplore">github.com/kylepollina/objexplore →</a></p>
+        </div>
+      </article>
+    </div>
   </main>
   <script src="dither.js"></script>
-  <script src="photos.js"></script>
 </body>
 
 </html>

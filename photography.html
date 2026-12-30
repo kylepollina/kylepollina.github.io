@@ -11,156 +11,71 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
-  <style>
-    /* Each album is a title, a line of where and when, a few lines about it, and its photos. Albums take
-       turns between a few layouts */
-    .album {
-      max-width: 72rem;
-      margin: 7em auto 0;
-    }
-    .album h2 {
-      margin: 0;
-      font: 800 clamp(40px, 7vw, 96px)/1 Fraunces, serif;
-      padding-bottom: 0.2em;
-    }
-    .album .prose {
-      margin: 1.2em 0 0;
-    }
-    .album .open-album {
-      max-width: none;
-      margin: 1.2em 0 0;
-      text-align: right;
-    }
-
-    /* Mosaic: centered text over a grid of mixed sizes */
-    .mosaic header {
-      text-align: center;
-    }
-    .mosaic .prose {
-      margin: 1.2em auto 0;
-    }
-    .mosaic .grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-auto-rows: clamp(90px, 13vw, 180px);
-      grid-auto-flow: dense;
-      gap: 12px;
-      margin-top: 2.5em;
-    }
-    .mosaic .photo { grid-column: span 2; grid-row: span 2; }
-    .mosaic .wide { grid-column: span 4; }
-    .mosaic .tall { grid-row: span 3; }
-    .mosaic .tall4 { grid-row: span 4; }
-    .mosaic .small { grid-row: span 1; }
-
-    /* A few favorites under the title, picked at random on each load, in a grid of wide, tall, square
-       and small spots (one of a few layouts, also random). Each photo is cropped somewhere random */
-    .favorites {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-auto-rows: clamp(70px, 10vw, 140px);
-      gap: 12px;
-      max-width: 72rem;
-      margin: 2.5em auto 0;
-    }
-    .favorites .photo {
-      grid-column: var(--col);
-      grid-row: var(--row);
-    }
-
-    @media (max-width: 760px) {
-      .album {
-        margin-top: 5em;
-      }
-      /* Two columns on phones: the first photo across both, then pairs */
-      .favorites {
-        grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: 30vw;
-        gap: 8px;
-      }
-      .favorites .photo {
-        grid-column: auto;
-        grid-row: auto;
-      }
-      .favorites .photo:first-child {
-        grid-column: span 2;
-        grid-row: span 2;
-      }
-      .favorites .photo:nth-child(n + 6) {
-        display: none;
-      }
-      .mosaic .grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: 28vw;
-        gap: 8px;
-      }
-      .mosaic .photo, .mosaic .wide { grid-column: span 1; }
-      .mosaic .wide { grid-column: span 2; }
-    }
-  </style>
+  <link rel="stylesheet" href="journal.css">
 </head>
 
 <body>
-  <canvas id="dither"></canvas>
-  <nav><a href="index.html">← kyle pollina</a></nav>
-  <main>
-    <h1>photography</h1>
-
-    <!-- Filled from photography/favorites (scripts/favorites.py) before photos.js dithers them -->
-    <div class="favorites"></div>
-    <script src="photography/favorites/list.js"></script>
-    <script>
-      (() => {
-        // Each layout fills the 6 columns and 4 rows exactly: [columns, rows] for each spot
-        const layouts = [
-          [["1/5", "1/3"], ["5/7", "1/4"], ["1/3", "3/5"], ["3/5", "3/4"], ["3/5", "4/5"], ["5/7", "4/5"]],
-          [["1/3", "1/5"], ["3/7", "1/3"], ["3/5", "3/5"], ["5/7", "3/4"], ["5/7", "4/5"]],
-          [["1/4", "1/3"], ["4/7", "1/2"], ["4/5", "2/5"], ["5/7", "2/4"], ["1/3", "3/5"], ["3/4", "3/5"], ["5/7", "4/5"]],
-        ];
-        const spots = layouts[Math.floor(Math.random() * layouts.length)];
-        const pick = [...FAVORITES].sort(() => Math.random() - 0.5).slice(0, spots.length);
-        const r = (a, b) => a + Math.random() * (b - a);
-        const grid = document.querySelector(".favorites");
-        pick.forEach((name, i) => {
-          const fig = document.createElement("figure");
-          fig.className = "photo";
-          fig.style.setProperty("--col", spots[i][0]);
-          fig.style.setProperty("--row", spots[i][1]);
-          // A random spot in the photo, zoomed in up to 1.5 times
-          fig.dataset.crop = `${r(0, 1).toFixed(2)} ${r(0, 1).toFixed(2)} ${r(1, 1.5).toFixed(2)}`;
-          const img = document.createElement("img");
-          img.src = `photography/favorites/${name}`;
-          img.alt = "";
-          fig.appendChild(img);
-          grid.appendChild(fig);
-        });
-      })();
-    </script>
-
-    <!-- A few from the album; the title and the link under the photos open the whole thing -->
-    <section class="album mosaic">
-      <header>
-        <h2><a href="photography/stereogram.html">stereogram</a></h2>
-        <p class="meta prose">september 2026 · three lenses, one frame</p>
-      </header>
+  <!-- The same journal as the home page, with a favorites wall at the top, then only albums, newest first. Each album gets more photos
+       here than on the home page -->
+  <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
+  <main class="layout">
+    <aside class="side">
+      <h1><a href="index.html">kyle pollina</a></h1>
+      <p class="pages prose"><a href="index.html">home</a><span aria-current="page">photography</span><a href="apps.html">apps</a></p>
       <div class="prose">
-        <p>Building a stereo adapter for my camera, and some custom software to animate the images.</p>
+        <p>I photograph wildlife, garden a bit, and write programs. Chicago, Illinois.</p>
+        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
       </div>
-      <div class="grid">
-        <figure class="photo wide"><img src="photography/stereogram/dsc06202.jpg" alt="An elevated train platform, three times over" loading="lazy"></figure>
-        <figure class="photo tall4"><img src="photography/stereogram/dsc06188-wiggle.webp" alt="A pink rose, wiggling in 3D" loading="lazy"></figure>
-        <figure class="photo"><img src="photography/stereogram/img_1381.jpg" alt="The printed mount with three lenses in it" loading="lazy"></figure>
-        <figure class="photo"><img src="photography/stereogram/img_1383.jpg" alt="The mount on a Sony camera" loading="lazy"></figure>
-        <figure class="photo tall4"><img src="photography/stereogram/dsc06255-wiggle.webp" alt="The Swift Tavern sign, wiggling in 3D" loading="lazy"></figure>
-        <figure class="photo tall4"><img src="photography/stereogram/dsc06276-wiggle.webp" alt="Purple and yellow flowers, wiggling in 3D" loading="lazy"></figure>
-        <figure class="photo tall4"><img src="photography/stereogram/dsc06282-wiggle.webp" alt="Goldenrod and foxglove, wiggling in 3D" loading="lazy"></figure>
-      </div>
-      <p class="prose open-album"><a href="photography/stereogram.html">see the whole album →</a></p>
-    </section>
+    </aside>
 
+    <div class="feed">
+      <!-- Filled from photography/favorites (scripts/favorites.py) -->
+      <div class="favorites" aria-label="A few favorite photos, different each visit"></div>
+      <script src="photography/favorites/list.js"></script>
+      <script>
+        (() => {
+          // Each layout fills the 6 columns and 4 rows exactly: [columns, rows] for each spot
+          const layouts = [
+            [["1/5", "1/3"], ["5/7", "1/4"], ["1/3", "3/5"], ["3/5", "3/4"], ["3/5", "4/5"], ["5/7", "4/5"]],
+            [["1/3", "1/5"], ["3/7", "1/3"], ["3/5", "3/5"], ["5/7", "3/4"], ["5/7", "4/5"]],
+            [["1/4", "1/3"], ["4/7", "1/2"], ["4/5", "2/5"], ["5/7", "2/4"], ["1/3", "3/5"], ["3/4", "3/5"], ["5/7", "4/5"]],
+          ];
+          const spots = layouts[Math.floor(Math.random() * layouts.length)];
+          const pick = [...FAVORITES].sort(() => Math.random() - 0.5).slice(0, spots.length);
+          const grid = document.querySelector(".favorites");
+          pick.forEach((name, i) => {
+            const img = document.createElement("img");
+            img.src = `photography/favorites/${name}`;
+            img.alt = "";
+            img.style.setProperty("--col", spots[i][0]);
+            img.style.setProperty("--row", spots[i][1]);
+            // Crop somewhere random in the photo
+            img.style.setProperty("--pos", `${Math.round(Math.random() * 100)}% ${Math.round(Math.random() * 100)}%`);
+            grid.appendChild(img);
+          });
+        })();
+      </script>
+      <article class="post">
+        <p class="when prose">sep 2026<br><span class="tag">album</span></p>
+        <div>
+          <h2 class="prose"><a href="photography/stereogram.html">stereogram</a></h2>
+          <div class="body prose"><p>Three lenses, one frame. Building a stereo adapter for my camera out of a disposable camera's lenses, and some custom software to animate the images.</p></div>
+          <div class="shots mosaic">
+            <img class="wide" src="photography/stereogram/dsc06202.jpg" alt="An elevated train platform, three times over" loading="lazy">
+            <img class="big" src="photography/stereogram/dsc06188-wiggle.webp" alt="A pink rose, wiggling in 3D" loading="lazy">
+            <img src="photography/stereogram/img_1381.jpg" alt="The printed mount with three lenses in it" loading="lazy">
+            <img src="photography/stereogram/img_1383.jpg" alt="The mount on a Sony camera" loading="lazy">
+            <img class="tall" src="photography/stereogram/dsc06255-wiggle.webp" alt="The Swift Tavern sign, wiggling in 3D" loading="lazy">
+            <img class="tall" src="photography/stereogram/dsc06276-wiggle.webp" alt="Purple and yellow flowers, wiggling in 3D" loading="lazy">
+            <img class="tall" src="photography/stereogram/dsc06282-wiggle.webp" alt="Goldenrod and foxglove, wiggling in 3D" loading="lazy">
+            <img class="tall" src="photography/stereogram/dsc06187-wiggle.webp" alt="Roses and climbing vines by a red house, wiggling in 3D" loading="lazy">
+          </div>
+          <p class="more prose"><a href="photography/stereogram.html">see the whole album →</a></p>
+        </div>
+      </article>
+    </div>
   </main>
   <script src="dither.js"></script>
-  <script src="photos.js"></script>
 </body>
 
 </html>
