@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C3 solid titles · kyle pollina</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="alternatives.css">
+  <style>
+    /* C: a journal. A sidebar says who I am; the main column is one feed, newest first, mixing apps,
+       albums and projects like posts on a blog. Each post has a date in the margin, a type, a title
+       drawn in dots, a few lines and sometimes a strip of photos */
+    .layout {
+      max-width: 72rem;
+      margin: 3em auto 0;
+      display: grid;
+      grid-template-columns: 19rem 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    /* Not sticky: dotted headings are drawn where the page puts them, and would trail a sticky one */
+    .side {
+      padding-top: 0.5em;
+    }
+    .side h1 {
+      margin: 0;
+      text-align: left;
+      font-size: 88px;
+      line-height: 0.95;
+    }
+    .side .prose {
+      margin: 1.4em 0 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .side .links a {
+      display: block;
+    }
+
+    .post {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      gap: 0 1.5rem;
+      padding-bottom: 3.5em;
+      margin-bottom: 3.5em;
+      border-bottom: 1px dotted var(--ink);
+    }
+    .post:last-child {
+      border-bottom: 0;
+    }
+    .post .when.prose {
+      margin: 0.9em 0 0;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .post h2 {
+      margin: 0;
+      font: 800 clamp(44px, 6vw, 84px)/1 Fraunces, serif;
+      padding-bottom: 0.15em;
+    }
+    .post .body.prose {
+      max-width: 38em;
+      margin: 0.6em 0 0;
+    }
+    .post .body p:first-child {
+      margin-top: 0;
+    }
+    .post .strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 1.4em;
+    }
+    .post .strip .photo {
+      aspect-ratio: 1;
+      margin: 0;
+    }
+    .post .more.prose {
+      margin: 1em 0 0;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 2.5em;
+      }
+      .side {
+        position: static;
+        text-align: center;
+      }
+      .side h1 {
+        text-align: center;
+        font-size: clamp(48px, 13vw, 80px);
+      }
+      .side .links a {
+        display: inline;
+        margin: 0 0.4em;
+      }
+      .post {
+        grid-template-columns: 1fr;
+      }
+      .post .when.prose {
+        margin: 0 0 0.4em;
+      }
+    }
+
+    /* C3: like C2, but the feed's titles are solid Fraunces too, so nothing on the right is drawn in dots. The left is the dithered poster; the right reads like a plain blog */
+    .feed {
+      border-left: 1px solid var(--ink);
+      padding-left: 3rem;
+      margin-left: -3rem;
+    }
+    .post h2.prose {
+      max-width: none;
+      margin: 0;
+      color: var(--ink);
+      font: 800 clamp(36px, 4.5vw, 64px)/1 Fraunces, serif;
+    }
+    .post h2.prose a {
+      text-decoration: none;
+    }
+    .post h2.prose a:hover {
+      background: none;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+    @media (max-width: 860px) {
+      .feed { border-left: 0; padding-left: 0; margin-left: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="dither" data-quiet=".feed" data-quiet-edge="hard" data-quiet-full></canvas>
+  <main class="layout">
+    <aside class="side">
+      <h1>kyle pollina</h1>
+      <div class="prose">
+        <p>I photograph wildlife, garden a bit, and write programs. Chicago, Illinois.</p>
+        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a><a href="photography.html">all photographs</a><a href="apps.html">all apps</a></p>
+        <p>kylepollina [at] gmail</p>
+      </div>
+    </aside>
+
+    <div class="feed">
+      <article class="post">
+        <p class="when prose">dec 2026<br><span class="tag">project</span></p>
+        <div>
+          <h2 class="prose"><a href="https://www.pollina.dev/wholeearth/">whole earth</a></h2>
+          <div class="body prose">
+            <p>Pictures and writing clipped from 147 scanned Whole Earth magazines, sorted into a site you can wander. The books the magazines reviewed have their own shelf.</p>
+          </div>
+          <p class="more prose"><a href="https://www.pollina.dev/wholeearth/">the clippings →</a> &nbsp; <a href="https://www.pollina.dev/wholeearth/books">the books →</a></p>
+        </div>
+      </article>
+
+      <article class="post">
+        <p class="when prose">nov 2026<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://www.pollina.dev/flyer-calendar/">flyers</a></h2>
+          <div class="body prose">
+            <p>Take a photo of a flyer, and the event lands on your calendar. Runs quietly from the menu bar.</p>
+          </div>
+          <p class="more prose"><a href="https://www.pollina.dev/flyer-calendar/">pollina.dev/flyer-calendar →</a></p>
+        </div>
+      </article>
+
+      <article class="post">
+        <p class="when prose">nov 2026<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://www.pollina.dev/stackies/">stackies</a></h2>
+          <div class="body prose">
+            <p>Small sticky notes for your desktop, with checklists and focus timers. No accounts, no cloud.</p>
+          </div>
+          <p class="more prose"><a href="https://www.pollina.dev/stackies/">pollina.dev/stackies →</a></p>
+        </div>
+      </article>
+
+      <article class="post">
+        <p class="when prose">oct 2026<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://getkaleido.app/">kaleido</a></h2>
+          <div class="body prose">
+            <p>Reimagine your photos. Turn them into a digital kaleidoscope wallpaper.</p>
+          </div>
+          <div class="strip">
+            <figure class="photo"><img src="photography/kaleido/compare-dahlia-poster.jpg" alt="Kaleido playing a dahlia photo" loading="lazy"><video src="photography/kaleido/compare-dahlia.mp4" muted loop playsinline preload="none"></video></figure>
+            <figure class="photo"><img src="photography/kaleido/compare-grevillea-poster.jpg" alt="Kaleido playing a grevillea photo" loading="lazy"><video src="photography/kaleido/compare-grevillea.mp4" muted loop playsinline preload="none"></video></figure>
+            <figure class="photo"><img src="photography/kaleido/compare-trees-poster.jpg" alt="Kaleido playing a photo of autumn trees" loading="lazy"><video src="photography/kaleido/compare-trees.mp4" muted loop playsinline preload="none"></video></figure>
+          </div>
+          <p class="more prose"><a href="https://getkaleido.app/">getkaleido.app →</a></p>
+        </div>
+      </article>
+
+      <article class="post">
+        <p class="when prose">sep 2026<br><span class="tag">photos</span></p>
+        <div>
+          <h2 class="prose"><a href="photography/stereogram.html">stereogram</a></h2>
+          <div class="body prose">
+            <p>Building a stereo adapter for my camera, and some custom software to animate the images.</p>
+          </div>
+          <div class="strip">
+            <figure class="photo"><img src="photography/stereogram/dsc06188-wiggle.webp" alt="A pink rose, wiggling in 3D" loading="lazy"></figure>
+            <figure class="photo"><img src="photography/stereogram/img_1383.jpg" alt="The mount on a Sony camera" loading="lazy"></figure>
+            <figure class="photo"><img src="photography/stereogram/dsc06276-wiggle.webp" alt="Purple and yellow flowers, wiggling in 3D" loading="lazy"></figure>
+          </div>
+          <p class="more prose"><a href="photography/stereogram.html">see the whole album →</a></p>
+        </div>
+      </article>
+
+      <article class="post">
+        <p class="when prose">sep 2021<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose"><a href="https://github.com/kylepollina/objexplore">objexplore</a></h2>
+          <div class="body prose">
+            <p>An interactive explorer for Python objects, right in your terminal. Use it while debugging, or to find your way around a new library.</p>
+          </div>
+          <p class="more prose"><a href="https://github.com/kylepollina/objexplore">github.com/kylepollina/objexplore →</a></p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="prose">pollina.dev</footer>
+  <p class="prose switcher">C variants: <a href="home-c.html">C journal</a><a href="home-c1.html">C1 soft split</a><a href="home-c2.html">C2 hard split</a><a href="home-c3.html" aria-current="page">C3 solid titles</a><a href="home-c4.html">C4 no texture</a><a href="index.html">today</a></p>
+  <script src="dither.js"></script>
+  <script src="photos.js"></script>
+</body>
+
+</html>

@@ -26,6 +26,7 @@
     const TRAIL_RADIUS = 9; // dither pixels
     const TRAIL_FADE = 1.1; // seconds for the trail to drop to about a third; gone in about 3
     const CLEAR = 12; // how far the plain column fades out past the prose, in dither pixels
+    const QUIET_FADE = 0.2; // seconds for the trail to drop to about a third while the mouse is in a quiet area
 
     const darkMode = matchMedia("(prefers-color-scheme: dark)");
     let theme;
@@ -35,6 +36,15 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const canvas = document.getElementById("dither");
+    // Optional, all off by default. data-quiet is a selector for areas kept as plain paper: no texture, glow or
+    // mouse trail, and the trail fades out fast while the mouse is in one. data-quiet-edge="hard" stops the
+    // texture right at the edge instead of fading it, and data-quiet-full stretches each area to the whole
+    // window's height and on to its right edge. data-grain scales the paper's texture everywhere (1 as usual, 0 for none)
+    const QUIET = canvas.dataset.quiet || "";
+    const QUIET_HARD = canvas.dataset.quietEdge === "hard";
+    const QUIET_FULL = "quietFull" in canvas.dataset;
+    const GRAIN = canvas.dataset.grain === undefined ? 1 : +canvas.dataset.grain;
+    let quietRects = [];
     const ctx = canvas.getContext("2d");
     const off = document.createElement("canvas");
     const o = off.getContext("2d", { willReadFrequently: true });
@@ -145,6 +155,26 @@
                 const fy = 1 - Math.min(1, Math.max(y0 - y, y - y1, 0) / CLEAR);
                 for (let x = Math.max(0, Math.floor(x0 - CLEAR)); x < Math.min(W, x1 + CLEAR); x++) {
                     const v = fy * (1 - Math.min(1, Math.max(x0 - x, x - x1, 0) / CLEAR));
+                    const i = y * W + x;
+                    if (v > clean[i]) clean[i] = v;
+                }
+            }
+        }
+        // Quiet areas are plain like prose, but can be bigger, with a hard edge, and run the window's height
+        quietRects = [];
+        if (QUIET) for (const el of document.querySelectorAll(QUIET)) {
+            const r = el.getBoundingClientRect();
+            // Stretch only an area that sits to one side; on a phone, where it spans the screen, it would cover everything
+            const full = QUIET_FULL && r.left > innerWidth / 4;
+            const q = { left: r.left, right: full ? Infinity : r.right, top: full ? -Infinity : r.top, bottom: full ? Infinity : r.bottom };
+            quietRects.push(q);
+            const fade = QUIET_HARD ? 0 : CLEAR;
+            const x0 = q.left / CELL, x1 = q.right / CELL, y0 = q.top / CELL, y1 = q.bottom / CELL;
+            for (let y = Math.max(0, Math.floor(y0 - fade)); y < Math.min(H, y1 + fade); y++) {
+                const fy = fade ? 1 - Math.min(1, Math.max(y0 - y, y - y1, 0) / fade) : y + 1 > y0 && y < y1 ? 1 : 0;
+                for (let x = Math.max(0, Math.floor(x0 - fade)); x < Math.min(W, x1 + fade); x++) {
+                    const fx = fade ? 1 - Math.min(1, Math.max(x0 - x, x - x1, 0) / fade) : x + 1 > x0 && x < x1 ? 1 : 0;
+                    const v = fy * fx;
                     const i = y * W + x;
                     if (v > clean[i]) clean[i] = v;
                 }
@@ -275,7 +305,7 @@
             const sy = oy + y;
             const brow = BAYER[(blend ? sy : y) & 7];
             const ty = Math.round(sy), rowOn = ty >= 0 && ty < H;
-            const paper = blend ? grain * (sy / H) * (sy / H) : 0;
+            const paper = blend ? GRAIN * grain * (sy / H) * (sy / H) : 0;
             for (let x = 0; x < l.w; x++) {
                 const i = y * l.w + x, c = l.core[i], sx = ox + x;
                 const tx = blend ? sx : Math.round(sx);
@@ -344,8 +374,14 @@
             }
         }
     };
+    let inQuiet = false;
     addEventListener("pointermove", (e) => {
         if (!trail) return;
+        inQuiet = quietRects.some((q) => e.clientX >= q.left && e.clientX < q.right && e.clientY >= q.top && e.clientY < q.bottom);
+        if (inQuiet) {
+            last = null;
+            return;
+        }
         const p = [e.clientX / CELL, e.clientY / CELL];
         // Stamp along the path so a fast swipe draws a line, not dots
         const [ax, ay] = last || p;
@@ -364,7 +400,7 @@
         const time = reduce ? 0 : t / 1000;
         const dt = lastFrame === undefined ? 0 : Math.min(0.1, (t - lastFrame) / 1000);
         lastFrame = t;
-        const keep = Math.exp(-dt / TRAIL_FADE);
+        const keep = Math.exp(-dt / (inQuiet ? QUIET_FADE : TRAIL_FADE));
         const tick = Math.floor(t / 90);
         const px = img.data;
         const { ink: INK, paper: PAPER, grain, glow, letter: letterBase, band: bandAmount } = theme;
@@ -377,7 +413,7 @@
                 // Paper is near white with a faint vertical falloff and a glow around headings, both
                 // left out behind prose
                 const plain = clean[i];
-                let lum = 1.01 - (grain * (y / H) ** 2 + glow * h * (1 - c)) * (1 - plain);
+                let lum = 1.01 - (GRAIN * grain * (y / H) ** 2 + glow * h * (1 - c)) * (1 - plain);
                 if (c > 0) {
                     // Small text gets half the shading so it stays readable as the band passes
                     const k = small[i] ? 0.5 : 1;
