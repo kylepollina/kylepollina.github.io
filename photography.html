@@ -15,13 +15,13 @@
 </head>
 
 <body>
-  <!-- The same journal as the home page, with only albums in the feed, newest first. Each album gets more photos
+  <!-- The same journal as the home page, with a favorites wall at the top, then only albums, newest first. Each album gets more photos
        here than on the home page -->
   <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
   <main class="layout">
     <aside class="side">
       <h1><a href="index.html">kyle pollina</a></h1>
-      <p class="pages prose"><a href="index.html">home</a><span aria-current="page">photography</span></p>
+      <p class="pages prose"><a href="index.html">home</a><span aria-current="page">photography</span><a href="apps.html">apps</a><a href="about.html">about</a></p>
       <div class="prose">
         <p>I photograph wildlife, garden a bit, and write programs. Chicago, Illinois.</p>
         <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
@@ -29,6 +29,32 @@
     </aside>
 
     <div class="feed">
+      <!-- Filled from photography/favorites (scripts/favorites.py) -->
+      <div class="favorites" aria-label="A few favorite photos, different each visit"></div>
+      <script src="photography/favorites/list.js"></script>
+      <script>
+        (() => {
+          // Each layout fills the 6 columns and 4 rows exactly: [columns, rows] for each spot
+          const layouts = [
+            [["1/5", "1/3"], ["5/7", "1/4"], ["1/3", "3/5"], ["3/5", "3/4"], ["3/5", "4/5"], ["5/7", "4/5"]],
+            [["1/3", "1/5"], ["3/7", "1/3"], ["3/5", "3/5"], ["5/7", "3/4"], ["5/7", "4/5"]],
+            [["1/4", "1/3"], ["4/7", "1/2"], ["4/5", "2/5"], ["5/7", "2/4"], ["1/3", "3/5"], ["3/4", "3/5"], ["5/7", "4/5"]],
+          ];
+          const spots = layouts[Math.floor(Math.random() * layouts.length)];
+          const pick = [...FAVORITES].sort(() => Math.random() - 0.5).slice(0, spots.length);
+          const grid = document.querySelector(".favorites");
+          pick.forEach((name, i) => {
+            const img = document.createElement("img");
+            img.src = `photography/favorites/${name}`;
+            img.alt = "";
+            img.style.setProperty("--col", spots[i][0]);
+            img.style.setProperty("--row", spots[i][1]);
+            // Crop somewhere random in the photo
+            img.style.setProperty("--pos", `${Math.round(Math.random() * 100)}% ${Math.round(Math.random() * 100)}%`);
+            grid.appendChild(img);
+          });
+        })();
+      </script>
       <article class="post">
         <p class="when prose">sep 2026<br><span class="tag">album</span></p>
         <div>
@@ -42,18 +68,9 @@
             <img class="tall" src="photography/stereogram/dsc06255-wiggle.webp" alt="The Swift Tavern sign, wiggling in 3D" loading="lazy">
             <img class="tall" src="photography/stereogram/dsc06276-wiggle.webp" alt="Purple and yellow flowers, wiggling in 3D" loading="lazy">
             <img class="tall" src="photography/stereogram/dsc06282-wiggle.webp" alt="Goldenrod and foxglove, wiggling in 3D" loading="lazy">
-            <img class="tall" src="photography/stereogram/dsc06187-wiggle.webp" alt="A stereogram, wiggling in 3D" loading="lazy">
+            <img class="tall" src="photography/stereogram/dsc06187-wiggle.webp" alt="Roses and climbing vines by a red house, wiggling in 3D" loading="lazy">
           </div>
           <p class="more prose"><a href="photography/stereogram.html">see the whole album →</a></p>
-        </div>
-      </article>
-
-      <article class="post">
-        <p class="when prose">ongoing<br><span class="tag">photos</span></p>
-        <div>
-          <h2 class="prose"><a href="https://www.instagram.com/kylepollina/">instagram</a></h2>
-          <div class="body prose"><p>Wildlife, mostly, as I take it.</p></div>
-          <p class="more prose"><a href="https://www.instagram.com/kylepollina/">instagram.com/kylepollina →</a></p>
         </div>
       </article>
     </div>

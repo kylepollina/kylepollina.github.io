@@ -11,8 +11,8 @@ The recipe for getting photos onto the site. Commands run from the repo root and
    ```
 3. Process the media into `photography/NAME/`.
 4. **Confirm no location data is left** (below).
-5. Write `photography/NAME.html`.
-6. Add a preview to `photography.html`, newest album first.
+5. Write `photography/NAME.html`, copying `photography/stereogram.html` (the journal layout: intro post, then a post per part).
+6. Add a post to `photography.html`, newest album first, and one to `index.html`.
 7. Check on desktop and phone, in light and dark.
 
 ## Privacy: strip location first
@@ -66,29 +66,29 @@ Give every img its real `width` and `height` so the shape is known before it loa
 
 Use the owner's words where they exist. If you have to draft text, say so clearly so Kyle can replace it.
 
-The date line goes in `<p class="meta prose">`, and reading text in `<div class="prose">`.
+The date and the `album` tag go in the margin, `<p class="when prose">`, and reading text in `<div class="body prose">`. Photos are plain `<img>` in a `<div class="photos two|three|four|tall">`, in color.
 
-## Preview on the photography page
+## Post on the photography page
 
-Copy the existing section in `photography.html` (`mosaic`, mixed sizes on a six-column grid):
+Copy the stereogram post in `photography.html` (`shots mosaic`: four columns, with `wide`, `tall` and `big` spots):
 
 ```html
-<section class="album mosaic">
-  <header>
-    <h2><a href="photography/NAME.html">name</a></h2>
-    <p class="meta prose">october 2026</p>
-  </header>
-  <div class="prose">
-    <p>A line or two.</p>
+<article class="post">
+  <p class="when prose">oct 2026<br><span class="tag">album</span></p>
+  <div>
+    <h2 class="prose"><a href="photography/NAME.html">name</a></h2>
+    <div class="body prose"><p>A line or two.</p></div>
+    <div class="shots mosaic">
+      <img class="wide" src="photography/NAME/a.jpg" alt="…" loading="lazy">
+      <img class="big" src="photography/NAME/b.jpg" alt="…" loading="lazy">
+      <img src="photography/NAME/c.jpg" alt="…" loading="lazy">
+    </div>
+    <p class="more prose"><a href="photography/NAME.html">see the whole album →</a></p>
   </div>
-  <div class="grid">
-    <figure class="photo"><img src="photography/NAME/a.jpg" alt="…" loading="lazy"></figure>
-    <figure class="photo"><img src="photography/NAME/b.jpg" alt="…" loading="lazy"></figure>
-    <figure class="photo"><img src="photography/NAME/c.jpg" alt="…" loading="lazy"></figure>
-  </div>
-  <p class="prose open-album"><a href="photography/NAME.html">see the whole album →</a></p>
-</section>
+</article>
 ```
+
+On `index.html` the same post uses `shots` (three square photos) instead of `shots mosaic`.
 
 No sideways scrollers and no big feature photo, see [design.md](design.md#tried-and-rejected).
 
