@@ -48,7 +48,7 @@ The theme follows the system setting. These colors live in two places that must 
 
 **Apps:** only the app posts, the same as on the home page. Leave photos out for an app that only has screenshots (like Stackies), since those aren't nice pictures. The full story lives on the app's site.
 
-**About:** `about.html` still exists (one post: who Kyle is, and the font credits) but nothing links to it, since the left column does its job.
+**No about page** (deleted Dec 2026): the left column says who Kyle is. The font credits went with it.
 
 **Album pages** (like `photography/stereogram.html`): the album's intro as the first post, then each part of the album as a post with a smaller title ("part 1" in the margin) and its photos at their own shapes, in grids of two, three or four.
 
