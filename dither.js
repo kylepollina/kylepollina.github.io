@@ -28,9 +28,20 @@
     const CLEAR = 12; // how far the plain column fades out past the prose, in dither pixels
     const QUIET_FADE = 0.2; // seconds for the trail to drop to about a third while the mouse is in a quiet area
 
+    // A page can recolor the dots and paper per theme: data-ink-light="r,g,b", data-paper-dark="r,g,b" and so on
+    // on the canvas. Keep the page's --ink and --paper in step with them
+    const recolor = (name, base) => {
+        const ds = document.getElementById("dither").dataset;
+        const t = { ...base };
+        for (const key of ["ink", "paper"]) {
+            const v = ds[key + name];
+            if (v) t[key] = v.split(",").map(Number);
+        }
+        return t;
+    };
     const darkMode = matchMedia("(prefers-color-scheme: dark)");
     let theme;
-    const applyTheme = () => (theme = darkMode.matches ? THEMES.dark : THEMES.light);
+    const applyTheme = () => (theme = darkMode.matches ? recolor("Dark", THEMES.dark) : recolor("Light", THEMES.light));
     applyTheme();
     darkMode.addEventListener("change", applyTheme);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
