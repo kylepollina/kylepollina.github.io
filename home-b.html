@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B · grid · kyle pollina</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="alternatives.css">
+  <style>
+    /* B: a portfolio grid. A smaller name and one line about me, then a tile per thing, each with a
+       picture (dithered until you reach for it) or, with no nice picture, a solid ink tile */
+    .grid {
+      max-width: 72rem;
+      margin: 4em auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 24px;
+    }
+    .card .photo,
+    .card .prose.ink-tile {
+      aspect-ratio: 4 / 3;
+      margin: 0;
+    }
+    .card.big {
+      grid-column: span 2;
+    }
+    .card.big .photo,
+    .card.big .ink-tile {
+      aspect-ratio: auto;
+      height: calc(100% - 7.5em);
+      min-height: 240px;
+    }
+    .card .prose {
+      margin: 0.8em 0 0;
+      max-width: none;
+    }
+    .card h3 {
+      margin: 0;
+      font: inherit;
+      font-size: 1.15em;
+    }
+    .card .meta {
+      font-style: italic;
+      font-size: 15px;
+      margin: 0.2em 0 0.3em;
+    }
+    .card .blurb {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .ink-tile.wordmark {
+      letter-spacing: -0.01em;
+    }
+    .ink-tile small {
+      display: block;
+      margin-top: 0.5em;
+      font: italic 15px/1.4 "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .card.big {
+        grid-column: auto;
+      }
+      .card.big .photo,
+      .card.big .ink-tile {
+        aspect-ratio: 4 / 3;
+        height: auto;
+        min-height: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="dither"></canvas>
+  <main>
+    <header class="masthead">
+      <h1>kyle pollina</h1>
+      <p class="prose">I photograph wildlife, garden a bit, and write programs. Chicago.<br>
+        <a href="https://github.com/kylepollina">github</a> · <a href="https://www.instagram.com/kylepollina/">instagram</a> · kylepollina [at] gmail</p>
+    </header>
+
+    <div class="grid">
+      <article class="card big">
+        <a href="https://www.pollina.dev/wholeearth/"><div class="prose ink-tile wordmark">whole earth<br>clippings<small>147 magazines, clipped</small></div></a>
+        <div class="prose">
+          <h3><a href="https://www.pollina.dev/wholeearth/">whole earth clippings</a> <span class="tag">new</span></h3>
+          <p class="meta">december 2026 · a website</p>
+          <p class="blurb">Pictures and writing clipped from scanned Whole Earth magazines, and the books they reviewed.
+            <a href="https://www.pollina.dev/wholeearth/">clippings →</a> <a href="https://www.pollina.dev/wholeearth/books">books →</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="photography/stereogram.html"><figure class="photo"><img src="photography/stereogram/dsc06188-wiggle.webp" alt="A pink rose, wiggling in 3D" loading="lazy"></figure></a>
+        <div class="prose">
+          <h3><a href="photography/stereogram.html">stereogram</a></h3>
+          <p class="meta">september 2026 · photographs</p>
+          <p class="blurb">A stereo adapter for my camera, and software to animate the pictures.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="https://www.pollina.dev/flyer-calendar/"><div class="prose ink-tile">flyers</div></a>
+        <div class="prose">
+          <h3><a href="https://www.pollina.dev/flyer-calendar/">flyers</a></h3>
+          <p class="meta">november 2026 · macOS</p>
+          <p class="blurb">Take a photo of a flyer, and the event lands on your calendar.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="https://www.pollina.dev/stackies/"><div class="prose ink-tile">stackies</div></a>
+        <div class="prose">
+          <h3><a href="https://www.pollina.dev/stackies/">stackies</a></h3>
+          <p class="meta">november 2026 · macOS</p>
+          <p class="blurb">Small sticky notes for your desktop, with checklists and focus timers.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="https://getkaleido.app/"><figure class="photo"><img src="photography/kaleido/compare-dahlia-poster.jpg" alt="Kaleido playing a dahlia photo" loading="lazy"><video src="photography/kaleido/compare-dahlia.mp4" muted loop playsinline preload="none"></video></figure></a>
+        <div class="prose">
+          <h3><a href="https://getkaleido.app/">kaleido</a></h3>
+          <p class="meta">october 2026 · macOS</p>
+          <p class="blurb">Turn your photos into a digital kaleidoscope wallpaper.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="photography.html"><figure class="photo"><img src="photography/favorites/dsc01747.jpg" alt="A favorite photo" loading="lazy"></figure></a>
+        <div class="prose">
+          <h3><a href="photography.html">favorites</a></h3>
+          <p class="meta">ongoing · photographs</p>
+          <p class="blurb">Birds, bugs and flowers, mostly. A different few every visit.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="https://github.com/kylepollina/objexplore"><div class="prose ink-tile">objexplore</div></a>
+        <div class="prose">
+          <h3><a href="https://github.com/kylepollina/objexplore">objexplore</a></h3>
+          <p class="meta">september 2021 · Python</p>
+          <p class="blurb">An interactive explorer for Python objects, right in your terminal.</p>
+        </div>
+      </article>
+    </div>
+
+    <footer class="prose">pollina.dev</footer>
+  </main>
+  <p class="prose switcher">mockups: <a href="home-a.html">A index</a><a href="home-b.html" aria-current="page">B grid</a><a href="home-c.html">C journal</a><a href="index.html">today</a></p>
+  <script src="dither.js"></script>
+  <script src="photos.js"></script>
+</body>
+
+</html>
