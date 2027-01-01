@@ -9,3 +9,5 @@ Before changing the site's look, pages or photos, read the specs:
 `index.html`, `photography.html`, `apps.html`, `apps/` and `photography/` are hand-written, so edit them directly. The old-style sections live in `old-site/`, with their own `build_site.py` that runs from inside that folder.
 
 Update the specs when a design decision changes. Open work goes in `TODO.md`.
+
+GitHub Pages caches `journal.css` for 4 hours, so pages link it as `journal.css?v=YYYY-MM-DD`. When you change `journal.css`, bump that date in every page that links it (`grep -rl 'journal.css?v='`), or visitors get new HTML with old styles.
