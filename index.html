@@ -12,7 +12,7 @@
             rel="stylesheet"
         />
         <link rel="stylesheet" href="site.css" />
-        <link rel="stylesheet" href="journal.css?v=2027-01-01l" />
+        <link rel="stylesheet" href="journal.css?v=2027-01-01m" />
     </head>
 
     <body>
@@ -25,7 +25,13 @@
                     ><a href="photography.html">photography</a
                     ><a href="apps.html">apps</a>
                 </p>
-                <img class="me prose" src="me.webp" alt="Kyle at a café table, smiling" width="480" height="480">
+                <img
+                    class="me prose"
+                    src="me.webp"
+                    alt="Kyle at a café table, smiling"
+                    width="480"
+                    height="480"
+                />
                 <div class="prose">
                     <p>Based in Chicago, Illinois.</p>
                     <p class="links">
@@ -40,7 +46,11 @@
             <div class="feed">
                 <article class="post">
                     <p class="when prose">
-                        dec 2026<br /><a class="tag" href="index.html?tag=project">project</a>
+                        dec 2026<br /><a
+                            class="tag"
+                            href="index.html?tag=project"
+                            >project</a
+                        >
                     </p>
                     <div>
                         <h2 class="prose">
@@ -92,7 +102,11 @@
                             >
                         </h2>
                         <div class="body prose">
-                            <p>Never forget an upcoming event.</p>
+                            <p>
+                                Take a picture of a flyer and have it on your
+                                calendar automatically. No more forgetting fun
+                                events!
+                            </p>
                         </div>
                         <p class="more prose">
                             <a href="apps/flyers.html">more about flyers →</a
@@ -192,7 +206,9 @@
                 </article>
                 <article class="post">
                     <p class="when prose">
-                        sep 2026<br /><a class="tag" href="photography.html">photos</a>
+                        sep 2026<br /><a class="tag" href="photography.html"
+                            >photos</a
+                        >
                     </p>
                     <div>
                         <h2 class="prose">
@@ -258,7 +274,8 @@
                 if (!tag) return;
                 const feed = document.querySelector(".feed");
                 for (const post of feed.querySelectorAll(":scope > .post"))
-                    post.hidden = post.querySelector(".tag")?.textContent.trim() !== tag;
+                    post.hidden =
+                        post.querySelector(".tag")?.textContent.trim() !== tag;
                 const note = document.createElement("p");
                 note.className = "crumbs prose";
                 note.append("only ");
