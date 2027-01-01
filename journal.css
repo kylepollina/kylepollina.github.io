@@ -34,7 +34,7 @@
 .post video.wide { display: block; width: 100%; height: auto; margin-top: 1.4em; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
 
 /* App pages: the app's icon beside its title, a list of features, and install commands */
-.post .app-title { display: flex; align-items: center; gap: 0.35em; }
+.post .app-title, .post .app-title a { display: flex; align-items: center; gap: 0.35em; }
 .post .app-title img { width: 0.95em; height: 0.95em; flex: none; }
 .post .features.prose { max-width: 40em; margin: 1em 0 0; }
 .post .features dt { margin-top: 1.1em; font: 800 22px/1.2 Fraunces, serif; }
