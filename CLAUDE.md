@@ -10,4 +10,4 @@ Before changing the site's look, pages or photos, read the specs:
 
 Update the specs when a design decision changes. Open work goes in `TODO.md`.
 
-GitHub Pages caches `journal.css` for 4 hours, so pages link it as `journal.css?v=YYYY-MM-DD`. When you change `journal.css`, bump that date in every page that links it (`grep -rl 'journal.css?v='`), or visitors get new HTML with old styles.
+GitHub Pages caches `journal.css` and `dither.js` for 4 hours, so pages link them as `journal.css?v=YYYY-MM-DD` and `dither.js?v=YYYY-MM-DD`. When you change either file, bump its date in every page that links it (`grep -rl "journal.css?v=\|dither.js?v="`), or visitors get new HTML with old styles or scripts.

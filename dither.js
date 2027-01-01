@@ -311,7 +311,8 @@
             ox = Math.round(ox);
         }
         const px = l.img.data;
-        const solid = hovered && (l.el === hovered || l.el.contains(hovered));
+        // The name (h1) is a plain link: hovering it doesn't turn its dots solid
+        const solid = !l.el.matches("h1") && hovered && (l.el === hovered || l.el.contains(hovered));
         for (let y = 0; y < l.h; y++) {
             const sy = oy + y;
             const brow = BAYER[(blend ? sy : y) & 7];
