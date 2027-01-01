@@ -47,7 +47,7 @@
 .feed, .post > div { min-width: 0; }
 .post { padding-bottom: 3.5em; margin-bottom: 2.2em; border-bottom: 1px dotted var(--ink); }
 .post:last-child { border-bottom: 0; }
-.post .when.prose { margin: 0 0 0.7em; font-style: italic; font-size: 15px; line-height: 1.4; }
+.post .when.prose { margin: 0 0 1.4em; font-style: italic; font-size: 15px; line-height: 1.4; }
 /* Date and tag sit on one line above the title */
 .post .when br { display: none; }
 .post .when .tag { margin-left: 0.6em; }
