@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>flyers · kyle pollina</title>
+  <meta name="description" content="Flyers: take a photo of a flyer, and the event lands on your calendar. For macOS.">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <!-- Fraunces, SIL Open Font License: https://fonts.google.com/specimen/Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../journal.css">
+</head>
+
+<body>
+  <!-- An app page in the journal: the app's intro, then how it works, features, screenshots and install as posts.
+       The words come from the app's old landing page (flyer-calendar/docs) -->
+  <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
+  <main class="layout">
+    <aside class="side">
+      <h1><a href="../index.html">kyle pollina</a></h1>
+      <p class="pages prose"><a href="../index.html">home</a><a href="../photography.html">photography</a><a class="here" href="../apps.html">apps</a></p>
+      <div class="prose">
+        <p>Based in Chicago, Illinois.</p>
+        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
+      </div>
+    </aside>
+
+    <div class="feed">
+      <article class="post">
+        <p class="when prose">nov 2026<br><span class="tag">app</span></p>
+        <div>
+          <h2 class="prose app-title"><img src="flyers/icon.png" alt="">flyers</h2>
+          <div class="body prose">
+            <p>Photo of a flyer → event on your calendar.</p>
+            <p>Flyers watches for new photos of posters and flyers, reads the dates, times and places, and adds the events to your calendar. You just take the picture.</p>
+          </div>
+          <p class="small prose">Native SwiftUI · macOS 15 or later · Runs from the menu bar</p>
+          <div class="photos one">
+            <img src="flyers/shot-event.webp" width="1400" height="901" alt="The Flyers window: a list of upcoming events with flyer thumbnails, and a jazz concert open beside it, showing its flyer, date, place and link on glass cards">
+          </div>
+          <p class="more prose"><a href="#install">install →</a><a href="https://github.com/kylepollina/flyer-calendar">github →</a></p>
+        </div>
+      </article>
+
+      <article class="post">
+        <p class="when prose">how it works</p>
+        <div>
+          <h3 class="prose">Snap it and forget it.</h3>
+          <div class="body prose"><p>Flyers keeps checking your photo library in the background, so there's nothing to open or upload.</p></div>
+          <dl class="features prose">
+            <dt>Take a photo</dt>
+            <dd>See a flyer on a lamppost or a café wall? Photograph it on your iPhone, like you already do.</dd>
+            <dt>Flyers finds it</dt>
+            <dd>Your Mac checks new photos for event text first. Only the ones that look like flyers are sent to the Anthropic API to be read.</dd>
+            <dt>It's on your calendar</dt>
+            <dd>The event lands in the calendar you chose, with the place, a link back to its flyer and an alert before it starts.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="post">
+        <p class="when prose">features</p>
+        <div>
+          <h3 class="prose">Careful about what it adds.</h3>
+          <div class="body prose"><p>A calendar full of wrong dates is worse than an empty one, so Flyers asks when it isn't sure.</p></div>
+          <dl class="features prose">
+            <dt>Needs review</dt>
+            <dd>Missing dates, a weekday that doesn't match its date, or a flyer the model isn't sure about all wait for a quick check first.</dd>
+            <dt>Weekly schedules</dt>
+            <dd>A gym timetable or a community board becomes a list of repeating events. Add only the ones you want.</dd>
+            <dt>Stays in sync</dt>
+            <dd>Rename, move or delete an event in Calendar and Flyers notices. Every event links back to its flyer with Open in Flyers.</dd>
+            <dt>Private by default</dt>
+            <dd>Photos are checked on your Mac with Apple's Vision framework. Screenshots are left out unless you turn them on.</dd>
+            <dt>A spending limit</dt>
+            <dd>Flyers uses your own Anthropic API key and pauses scanning when it reaches the monthly limit you set.</dd>
+            <dt>Undo and edit</dt>
+            <dd>Fix anything a flyer got wrong with ⌘E, delete with ⌫, and undo a delete you didn't mean.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="post">
+        <p class="when prose">a closer look</p>
+        <div>
+          <h3 class="prose">Real windows, with made-up flyers.</h3>
+          <div class="photos one">
+            <figure><img src="flyers/shot-review.webp" width="1400" height="901" alt="An event in the Needs review list, with a warning that the flyer doesn't say which date comes first, and an Add to Calendar button" loading="lazy"><figcaption>Needs review. When a flyer is unclear, Flyers says what's missing and waits for you to add the event.</figcaption></figure>
+            <figure><img src="flyers/shot-schedule.webp" width="1400" height="901" alt="A community schedule flyer with its repeating events, group fitness on Mondays and trivia night on Tuesdays, each with an Add button" loading="lazy"><figcaption>Weekly schedules. Repeating events from one flyer stay together, so you can pick the ones worth a spot on your calendar.</figcaption></figure>
+            <figure><img src="flyers/shot-setup.webp" width="1400" height="901" alt="The welcome screen, with setup steps for an Anthropic API key, Photos access, Calendar access and running in the background" loading="lazy"><figcaption>Set up in a minute. Add an API key, allow Photos and Calendar, and choose where events go. Flyers only checks photos taken from then on.</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="post" id="install">
+        <p class="when prose">install</p>
+        <div>
+          <h3 class="prose">Install Flyers</h3>
+          <div class="body prose"><p>There's no download yet, so build it from source.</p></div>
+<pre class="prose">git clone https://github.com/kylepollina/flyer-calendar.git
+cd flyer-calendar
+./scripts/build-app.sh
+cp -R build/Flyers.app /Applications/</pre>
+          <p class="small prose">Requires macOS 15 or later, Xcode or the Swift toolchain, and an <a href="https://console.anthropic.com/">Anthropic API key</a>. Builds are signed ad hoc, so macOS may ask for Photos and Calendar access again after you rebuild.</p>
+          <p class="more prose"><a href="https://github.com/kylepollina/flyer-calendar">source on github →</a><a href="../apps.html">← all apps</a></p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../dither.js"></script>
+</body>
+
+</html>

@@ -10,6 +10,7 @@ How the dithered pages work, the constraints that shaped them, and how to test t
 | `dither.js` | The page surface: headings, paper, band, trail |
 | `photos.js` | Each `figure.photo`: dither, color, video |
 | `index.html`, `photography.html`, `apps.html` | Hand-written pages in the root, sharing `journal.css` |
+| `apps/NAME.html`, `apps/NAME/` | A page per app and its screenshots |
 | `photography/*.html` | Album pages, loading `../site.css` and friends |
 
 These pages are not built. `old-site/build_site.py` skips `content/index.md` and `content/about.md` (`HAND_WRITTEN`) so it can't overwrite them, so those two sources are dead. It still builds `writing/`, `interactive/` and `research/` in the old style.

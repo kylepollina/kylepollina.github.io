@@ -46,7 +46,9 @@ The theme follows the system setting. These colors live in two places that must 
 
 **Photography:** the favorites wall at the top (a few favorites at random, in one of three layouts that fill 6 columns and 4 rows exactly, cropped somewhere random, different on every load), then album posts, newest first. An album post has a few lines, a `mosaic` of about eight photos (wide, tall and big spots), and "see the whole album →".
 
-**Apps:** only the app posts, the same as on the home page. Leave photos out for an app that only has screenshots (like Stackies), since those aren't nice pictures. The full story lives on the app's site.
+**Apps:** only the app posts, the same as on the home page. Leave photos out of a post for an app that only has screenshots (like Stackies), since those aren't nice pictures. A post's title links to the app's own page here, with its GitHub link beside it.
+
+**App pages** (`apps/flyers.html`, `apps/stackies.html`, `apps/kaleido.html`, Jan 2027): each app gets a page in the journal instead of a landing page of its own design. The intro post has the app's icon beside its title, the pitch, a line of requirements, one big screenshot or video, and links to install and GitHub. Then posts for how it works, features (a list: a Fraunces name, then a line), screenshots with captions, and install (the build commands in a box). Screenshots are fine here; this is where they belong. The words come from the old landing pages in each app's `docs/` folder.
 
 **No about page** (deleted Dec 2026): the left column says who Kyle is. The font credits went with it.
 
