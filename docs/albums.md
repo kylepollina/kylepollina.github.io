@@ -66,7 +66,7 @@ Give every img its real `width` and `height` so the shape is known before it loa
 
 Use the owner's words where they exist. If you have to draft text, say so clearly so Kyle can replace it.
 
-The date and the `album` tag go in the margin, `<p class="when prose">`, and reading text in `<div class="body prose">`. Photos are plain `<img>` in a `<div class="photos two|three|four|tall">`, in color.
+The date and the `album` tag go on one line above the title, `<p class="when prose">`, and reading text in `<div class="body prose">`. Photos are plain `<img>` in a `<div class="photos two|three|four|tall">`, in color.
 
 ## Post on the photography page
 
