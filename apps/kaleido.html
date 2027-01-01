@@ -1,111 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>kaleido · kyle pollina</title>
+        <meta
+            name="description"
+            content="Kaleido: turn your photos into a digital kaleidoscope wallpaper for your Mac."
+        />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <!-- Fraunces, SIL Open Font License: https://fonts.google.com/specimen/Fraunces -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../site.css" />
+        <link rel="stylesheet" href="../journal.css?v=2027-01-01b" />
+    </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kaleido · kyle pollina</title>
-  <meta name="description" content="Kaleido: turn your photos into a digital kaleidoscope wallpaper for your Mac.">
-  <link rel="icon" type="image/png" href="../favicon.png">
-  <!-- Fraunces, SIL Open Font License: https://fonts.google.com/specimen/Fraunces -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="../journal.css?v=2027-01-01">
-</head>
-
-<body>
-  <!-- An app page in the journal: the app's intro, then how it works, features, screenshots and install as posts.
+    <body>
+        <!-- An app page in the journal: the app's intro, then how it works, features, screenshots and install as posts.
        The words come from the app's old landing page (kaleido/docs, getkaleido.app) -->
-  <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
-  <main class="layout">
-    <aside class="side">
-      <h1><a href="../index.html">kyle pollina</a></h1>
-      <p class="pages prose"><a href="../index.html">home</a><a href="../photography.html">photography</a><a class="here" href="../apps.html">apps</a></p>
-      <div class="prose">
-        <p>Based in Chicago, Illinois.</p>
-        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
-      </div>
-    </aside>
+        <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
+        <main class="layout">
+            <aside class="side">
+                <h1><a href="../index.html">kyle pollina</a></h1>
+                <p class="pages prose">
+                    <a href="../index.html">home</a
+                    ><a href="../photography.html">photography</a
+                    ><a class="here" href="../apps.html">apps</a>
+                </p>
+                <div class="prose">
+                    <p>Based in Chicago, Illinois.</p>
+                    <p class="links">
+                        <a href="https://github.com/kylepollina">github</a
+                        ><a href="https://www.instagram.com/kylepollina/"
+                            >instagram</a
+                        >
+                    </p>
+                </div>
+            </aside>
 
-    <div class="feed">
-      <article class="post">
-        <p class="when prose">oct 2026<br><span class="tag">app</span></p>
-        <div>
-          <h2 class="prose app-title"><img src="kaleido/icon.png" alt="">kaleido</h2>
-          <div class="body prose">
-            <p>Reimagine your photos. Turn them into a digital kaleidoscope wallpaper.</p>
-          </div>
-          <p class="small prose">For macOS 26 · Coming soon</p>
-          <video class="wide" src="kaleido/desktop-loop.mp4" poster="kaleido/desktop-poster.jpg" width="1280" height="832" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a rose photo as a kaleidoscope on a Mac desktop"></video>
-          <p class="more prose"><a href="https://github.com/kylepollina/kaleido">github →</a></p>
-        </div>
-      </article>
+            <div class="feed">
 
-      <article class="post">
-        <p class="when prose">your photos</p>
-        <div>
-          <h3 class="prose">Bring life to your photos</h3>
-          <div class="body prose"><p>Turn your photos into a digital kaleidoscope wallpaper.</p></div>
-          <div class="shots"><video src="../photography/kaleido/compare-dahlia.mp4" poster="../photography/kaleido/compare-dahlia-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing the dahlia photo"></video><video src="../photography/kaleido/compare-grevillea.mp4" poster="../photography/kaleido/compare-grevillea-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing the grevillea photo"></video><video src="../photography/kaleido/compare-trees.mp4" poster="../photography/kaleido/compare-trees-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing the autumn trees photo"></video></div>
-        </div>
-      </article>
+                <p class="back prose"><a href="../apps.html">← back</a></p>
+                <article class="post">
+                    <p class="when prose">
+                        oct 2026<br /><span class="tag">app</span>
+                    </p>
+                    <div>
+                        <h2 class="prose app-title">
+                            <img src="kaleido/icon.png" alt="" />kaleido
+                        </h2>
+                        <div class="body prose">
+                            <p>
+                                Reimagine your photos. Turn them into a digital
+                                kaleidoscope wallpaper.
+                            </p>
+                        </div>
+                        <p class="small prose">For macOS 26 · Coming soon</p>
+                        <video
+                            class="wide"
+                            src="kaleido/desktop-loop.mp4"
+                            poster="kaleido/desktop-poster.jpg"
+                            width="1280"
+                            height="832"
+                            muted
+                            loop
+                            playsinline
+                            autoplay
+                            preload="metadata"
+                            aria-label="Kaleido playing a rose photo as a kaleidoscope on a Mac desktop"
+                        ></video>
+                        <p class="more prose">
+                            <a href="https://github.com/kylepollina/kaleido"
+                                >github →</a
+                            >
+                        </p>
+                    </div>
+                </article>
 
-      <article class="post">
-        <p class="when prose">aerials</p>
-        <div>
-          <h3 class="prose">And macOS's aerial films</h3>
-          <div class="body prose"><p>The slow-motion aerials behind macOS's own screen savers play too, as moving kaleidoscopes.</p></div>
-          <div class="photos two">
-            <figure><img src="kaleido/aerial-wave-original.webp" width="1600" height="900" alt="A wave breaking, seen from underwater" loading="lazy"><figcaption class="prose">The breaking wave aerial…</figcaption></figure>
-            <figure><img src="kaleido/aerial-wave-kaleido.webp" width="1600" height="900" alt="Kaleido playing the breaking wave aerial" loading="lazy"><figcaption class="prose">…and as a kaleidoscope.</figcaption></figure>
-            <figure><img src="kaleido/aerial-kelp-original.webp" width="1600" height="900" alt="The kelp forest aerial itself" loading="lazy"><figcaption class="prose">The kelp forest aerial…</figcaption></figure>
-            <figure><img src="kaleido/aerial-kelp-kaleido.webp" width="1600" height="900" alt="Kaleido playing the kelp forest aerial" loading="lazy"><figcaption class="prose">…and as a kaleidoscope.</figcaption></figure>
-          </div>
-        </div>
-      </article>
+                <article class="post">
+                    <p class="when prose">your photos</p>
+                    <div>
+                        <h3 class="prose">Bring life to your photos</h3>
+                        <div class="body prose">
+                            <p>
+                                Turn your photos into a digital kaleidoscope
+                                wallpaper.
+                            </p>
+                        </div>
+                        <div class="shots">
+                            <video
+                                src="../photography/kaleido/compare-dahlia.mp4"
+                                poster="../photography/kaleido/compare-dahlia-poster.jpg"
+                                muted
+                                loop
+                                playsinline
+                                autoplay
+                                preload="metadata"
+                                aria-label="Kaleido playing the dahlia photo"
+                            ></video
+                            ><video
+                                src="../photography/kaleido/compare-grevillea.mp4"
+                                poster="../photography/kaleido/compare-grevillea-poster.jpg"
+                                muted
+                                loop
+                                playsinline
+                                autoplay
+                                preload="metadata"
+                                aria-label="Kaleido playing the grevillea photo"
+                            ></video
+                            ><video
+                                src="../photography/kaleido/compare-trees.mp4"
+                                poster="../photography/kaleido/compare-trees-poster.jpg"
+                                muted
+                                loop
+                                playsinline
+                                autoplay
+                                preload="metadata"
+                                aria-label="Kaleido playing the autumn trees photo"
+                            ></video>
+                        </div>
+                    </div>
+                </article>
 
-      <article class="post">
-        <p class="when prose">features</p>
-        <div>
-          <h3 class="prose">Features</h3>
-          <dl class="features prose">
-            <dt>Liven your desktop</dt>
-            <dd>Press Play and the kaleidoscope fills your desktop, slowly turning behind your icons and windows. Press Stop and your usual wallpaper is back.</dd>
-          </dl>
-          <div class="photos one"><img src="kaleido/feature-desktop.webp" width="1600" height="1040" alt="A Mac desktop with a flower kaleidoscope as its wallpaper, behind the menu bar and Dock" loading="lazy"></div>
-          <dl class="features prose">
-            <dt>A new toy to play with</dt>
-            <dd>Flip through scenes, click and drag, flick and watch it glide.</dd>
-            <dt>Design your pattern</dt>
-            <dd>Have fun playing with the pattern editor. Many knobs and dials to tune. Or keep things random :)</dd>
-          </dl>
-          <div class="photos one"><img src="kaleido/feature-editor.webp" width="1600" height="1050" alt="Kaleido's pattern editor beside a kaleidoscope with red guide lines showing the mirrors" loading="lazy"></div>
-          <dl class="features prose">
-            <dt>Pick what plays</dt>
-            <dd>Browse and choose your photos, built-in sets and smart albums to play.</dd>
-            <dt>Keep the ones you love</dt>
-            <dd>Bookmark a scene to save the photo with its pattern. Star your favorites, then play your scenes as a playlist.</dd>
-          </dl>
-          <div class="photos two">
-            <img src="kaleido/feature-photos.webp" width="1600" height="1050" alt="The Photos browser listing built-in sets, smart albums and albums with selection badges" loading="lazy">
-            <img src="kaleido/feature-scenes.webp" width="1600" height="1050" alt="The Scenes list with thumbnails, stars and Play my scenes" loading="lazy">
-          </div>
-        </div>
-      </article>
+                <article class="post">
+                    <p class="when prose">aerials</p>
+                    <div>
+                        <h3 class="prose">And macOS's aerial films</h3>
+                        <div class="body prose">
+                            <p>
+                                The slow-motion aerials behind macOS's own
+                                screen savers play too, as moving kaleidoscopes.
+                            </p>
+                        </div>
+                        <div class="photos two">
+                            <figure>
+                                <img
+                                    src="kaleido/aerial-wave-original.webp"
+                                    width="1600"
+                                    height="900"
+                                    alt="A wave breaking, seen from underwater"
+                                    loading="lazy"
+                                />
+                                <figcaption class="prose"></figcaption>
+                            </figure>
+                            <figure>
+                                <img
+                                    src="kaleido/aerial-wave-kaleido.webp"
+                                    width="1600"
+                                    height="900"
+                                    alt="Kaleido playing the breaking wave aerial"
+                                    loading="lazy"
+                                />
+                            </figure>
+                            <figure>
+                                <img
+                                    src="kaleido/aerial-kelp-original.webp"
+                                    width="1600"
+                                    height="900"
+                                    alt="The kelp forest aerial itself"
+                                    loading="lazy"
+                                />
+                                <figcaption class="prose"></figcaption>
+                            </figure>
+                            <figure>
+                                <img
+                                    src="kaleido/aerial-kelp-kaleido.webp"
+                                    width="1600"
+                                    height="900"
+                                    alt="Kaleido playing the kelp forest aerial"
+                                    loading="lazy"
+                                />
+                                <figcaption class="prose"></figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
 
-      <article class="post" id="install">
-        <p class="when prose">coming soon</p>
-        <div>
-          <h3 class="prose">Coming soon</h3>
-          <div class="body prose"><p>Requires macOS 26 or later. Source code is MIT licensed.</p></div>
-          <p class="more prose"><a href="https://github.com/kylepollina/kaleido">source on github →</a><a href="../apps.html">← all apps</a></p>
-        </div>
-      </article>
-    </div>
-  </main>
-  <script src="../dither.js"></script>
-</body>
+                <article class="post">
+                    <p class="when prose">features</p>
+                    <div>
+                        <h3 class="prose">Features</h3>
+                        <dl class="features prose">
+                            <dt>Liven your desktop</dt>
+                            <dd>
+                                Press Play and the kaleidoscope fills your
+                                desktop, slowly turning behind your icons and
+                                windows. Press Stop and your usual wallpaper is
+                                back.
+                            </dd>
+                        </dl>
+                        <div class="photos one">
+                            <img
+                                src="kaleido/feature-desktop.webp"
+                                width="1600"
+                                height="1040"
+                                alt="A Mac desktop with a flower kaleidoscope as its wallpaper, behind the menu bar and Dock"
+                                loading="lazy"
+                            />
+                        </div>
+                        <dl class="features prose">
+                            <dt>A new toy to play with</dt>
+                            <dd>
+                                Flip through scenes, click and drag, flick and
+                                watch it glide.
+                            </dd>
+                            <dt>Design your pattern</dt>
+                            <dd>
+                                Have fun playing with the pattern editor. Many
+                                knobs and dials to tune. Or keep things random
+                                :)
+                            </dd>
+                        </dl>
+                        <div class="photos one">
+                            <img
+                                src="kaleido/feature-editor.webp"
+                                width="1600"
+                                height="1050"
+                                alt="Kaleido's pattern editor beside a kaleidoscope with red guide lines showing the mirrors"
+                                loading="lazy"
+                            />
+                        </div>
+                        <dl class="features prose">
+                            <dt>Pick what plays</dt>
+                            <dd>
+                                Browse and choose your photos, built-in sets and
+                                smart albums to play.
+                            </dd>
+                            <dt>Keep the ones you love</dt>
+                            <dd>
+                                Bookmark a scene to save the photo with its
+                                pattern. Star your favorites, then play your
+                                scenes as a playlist.
+                            </dd>
+                        </dl>
+                        <div class="photos two">
+                            <img
+                                src="kaleido/feature-photos.webp"
+                                width="1600"
+                                height="1050"
+                                alt="The Photos browser listing built-in sets, smart albums and albums with selection badges"
+                                loading="lazy"
+                            />
+                            <img
+                                src="kaleido/feature-scenes.webp"
+                                width="1600"
+                                height="1050"
+                                alt="The Scenes list with thumbnails, stars and Play my scenes"
+                                loading="lazy"
+                            />
+                        </div>
+                    </div>
+                </article>
 
+                <article class="post" id="install">
+                    <p class="when prose">coming soon</p>
+                    <div>
+                        <h3 class="prose">Coming soon</h3>
+                        <div class="body prose">
+                            <p>
+                                Requires macOS 26 or later. Source code is MIT
+                                licensed.
+                            </p>
+                        </div>
+                        <p class="more prose">
+                            <a href="https://github.com/kylepollina/kaleido"
+                                >source on github →</a
+                            >
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </main>
+        <script src="../dither.js"></script>
+    </body>
 </html>

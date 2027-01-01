@@ -1,100 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>stackies · kyle pollina</title>
+        <meta
+            name="description"
+            content="Stackies: small sticky notes for your Mac desktop, with checklists and focus timers."
+        />
+        <link rel="icon" type="image/png" href="../favicon.png" />
+        <!-- Fraunces, SIL Open Font License: https://fonts.google.com/specimen/Fraunces -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../site.css" />
+        <link rel="stylesheet" href="../journal.css?v=2027-01-01b" />
+    </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>stackies · kyle pollina</title>
-  <meta name="description" content="Stackies: small sticky notes for your Mac desktop, with checklists and focus timers.">
-  <link rel="icon" type="image/png" href="../favicon.png">
-  <!-- Fraunces, SIL Open Font License: https://fonts.google.com/specimen/Fraunces -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="../journal.css?v=2027-01-01">
-</head>
-
-<body>
-  <!-- An app page in the journal: the app's intro, then how it works, features, screenshots and install as posts.
+    <body>
+        <!-- An app page in the journal: the app's intro, then how it works, features, screenshots and install as posts.
        The words come from the app's old landing page (stackies/docs) -->
-  <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
-  <main class="layout">
-    <aside class="side">
-      <h1><a href="../index.html">kyle pollina</a></h1>
-      <p class="pages prose"><a href="../index.html">home</a><a href="../photography.html">photography</a><a class="here" href="../apps.html">apps</a></p>
-      <div class="prose">
-        <p>Based in Chicago, Illinois.</p>
-        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
-      </div>
-    </aside>
+        <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
+        <main class="layout">
+            <aside class="side">
+                <h1><a href="../index.html">kyle pollina</a></h1>
+                <p class="pages prose">
+                    <a href="../index.html">home</a
+                    ><a href="../photography.html">photography</a
+                    ><a class="here" href="../apps.html">apps</a>
+                </p>
+                <div class="prose">
+                    <p>Based in Chicago, Illinois.</p>
+                    <p class="links">
+                        <a href="https://github.com/kylepollina">github</a
+                        ><a href="https://www.instagram.com/kylepollina/"
+                            >instagram</a
+                        >
+                    </p>
+                </div>
+            </aside>
 
-    <div class="feed">
-      <article class="post">
-        <p class="when prose">nov 2026<br><span class="tag">app</span></p>
-        <div>
-          <h2 class="prose app-title"><img src="stackies/icon.png" alt="">stackies</h2>
-          <div class="body prose">
-            <p>Small sticky notes, done right.</p>
-            <p>Quick scratchpads for todos and short-lived reminders. A handful of colorful notes floating on your desktop, saved as you type, with checklists and focus timers built in.</p>
-          </div>
-          <p class="small prose">Native Swift/AppKit · macOS 14 Sonoma or later</p>
-          <div class="photos one">
-            <img src="stackies/shot-notes.jpg" width="1600" height="790" alt="Five Stackies notes in different colors on a Mac desktop: checklists, a groceries list, a reading list, and one with a focus timer running">
-          </div>
-          <p class="more prose"><a href="#install">install →</a><a href="https://github.com/kylepollina/stackies">github →</a></p>
-        </div>
-      </article>
+            <div class="feed">
 
-      <article class="post">
-        <p class="when prose">features</p>
-        <div>
-          <h3 class="prose">Type. It's saved.</h3>
-          <div class="body prose"><p>Stackies has no main window and no save button. Notes reopen exactly as you left them: text, position, size and color.</p></div>
-          <dl class="features prose">
-            <dt>Markdown as you type</dt>
-            <dd>Headings, bold, italic, strikethrough, inline code, links, lists and quotes are styled live. Write <code>- [ ]</code> and you have a checklist.</dd>
-            <dt>Checklists with pomodoro timers</dt>
-            <dd>Press ⌘T on an item to start a focus timer. The countdown shows in the note and the menu bar, and focus time is tracked per item.</dd>
-            <dt>Tuck away, archive, reopen</dt>
-            <dd>Slide a note to the screen edge as a small tab (⌘J), file finished notes in a searchable archive, or bring back a closed one with ⇧⌘T.</dd>
-            <dt>Seven colors, keep on top</dt>
-            <dd>Seven note colors with light and dark variants. Pin a note to keep it above your other windows, and it plays nicely with Stage Manager.</dd>
-            <dt>Local and private</dt>
-            <dd>Everything lives in one JSON file on your Mac.</dd>
-          </dl>
-        </div>
-      </article>
-
-      <article class="post">
-        <p class="when prose">a closer look</p>
-        <div>
-          <h3 class="prose">Real windows, with made-up notes.</h3>
-          <div class="photos two">
-            <figure><img src="stackies/shot-timer.webp" width="580" height="400" alt="A note with a running focus timer, showing the countdown and the time spent on each checklist item" loading="lazy"><figcaption class="prose">A focus timer on a checklist item, with time tracked per item.</figcaption></figure>
-            <figure><img src="stackies/shot-tucked.jpg" width="1140" height="1240" alt="An open note on the desktop, with two tucked notes shown as slim tabs along the right edge of the screen" loading="lazy"><figcaption class="prose">Tuck notes to the screen edge. Click a tab to bring one back.</figcaption></figure>
-          </div>
-          <div class="photos one">
-            <figure><img src="stackies/shot-archive.webp" width="1520" height="1040" alt="The archive window, with a searchable list of finished notes and a preview of the selected note" loading="lazy"><figcaption class="prose">The archive: search, preview and restore finished notes.</figcaption></figure>
-          </div>
-        </div>
-      </article>
-
-      <article class="post" id="install">
-        <p class="when prose">install</p>
-        <div>
-          <h3 class="prose">Install Stackies</h3>
-          <div class="body prose"><p>There's no download yet, so build it from source.</p></div>
-<pre class="prose">git clone https://github.com/kylepollina/stackies.git
-cd stackies
-./scripts/build.sh --install</pre>
-          <p class="small prose">Requires macOS 14 (Sonoma) or later, and Xcode or the Swift toolchain. MIT licensed.</p>
-          <p class="more prose"><a href="https://github.com/kylepollina/stackies">source on github →</a><a href="../apps.html">← all apps</a></p>
-        </div>
-      </article>
-    </div>
-  </main>
-  <script src="../dither.js"></script>
-</body>
-
+                <p class="back prose"><a href="../apps.html">← back</a></p>
+                <article class="post">
+                    <p class="when prose">
+                        nov 2026<br /><span class="tag">app</span>
+                    </p>
+                    <div>
+                        <h2 class="prose app-title">
+                            <img src="stackies/icon.png" alt="" />stackies
+                        </h2>
+                        <div class="body prose">
+                            <p>
+                                Quick scratchpads for todos and short-lived
+                                reminders. A handful of colorful notes floating
+                                on your desktop, saved as you type, with
+                                checklists and focus timers built in. A nicer,
+                                newer version of macOS Stickies app.
+                            </p>
+                        </div>
+                        <div class="photos one">
+                            <img
+                                src="stackies/shot-notes.jpg"
+                                width="1600"
+                                height="790"
+                                alt="Five Stackies notes in different colors on a Mac desktop: checklists, a groceries list, a reading list, and one with a focus timer running"
+                            />
+                        </div>
+                        <p class="more prose">
+                            <a href="https://github.com/kylepollina/stackies"
+                                >github →</a
+                            >
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </main>
+        <script src="../dither.js"></script>
+    </body>
 </html>
