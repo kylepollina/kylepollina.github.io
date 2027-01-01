@@ -1,7 +1,7 @@
 /* The journal layout shared by the home page and the photography page: the name, a few links and a line about me
    on the left, posts on the right, newest first. The left is the dithered surface; the feed is plain paper
    (data-quiet on the canvas), with solid titles and photos in color. See docs/design.md */
-.layout { max-width: 72rem; margin: 3em auto 0; display: grid; grid-template-columns: 19rem 1fr; gap: 4rem; align-items: start; }
+.layout { max-width: 72rem; margin: 3em auto 0; display: grid; grid-template-columns: 19rem 1fr; gap: 6rem; align-items: start; }
 .side { padding-top: 0.5em; }
 /* The name stays in view while the feed scrolls. Its dots are drawn in a canvas inside the h1, so they move with it */
 @media (min-width: 861px) { .side { position: sticky; top: 3em; } }
@@ -45,7 +45,7 @@
 
 /* Grid columns may shrink below their content (a long line of code), so wide things scroll inside their own box */
 .feed, .post > div { min-width: 0; }
-.post { padding-bottom: 3.5em; margin-bottom: 3.5em; border-bottom: 1px dotted var(--ink); }
+.post { padding-bottom: 3.5em; margin-bottom: 2.2em; border-bottom: 1px dotted var(--ink); }
 .post:last-child { border-bottom: 0; }
 .post .when.prose { margin: 0 0 0.7em; font-style: italic; font-size: 15px; line-height: 1.4; }
 /* Date and tag sit on one line above the title */
