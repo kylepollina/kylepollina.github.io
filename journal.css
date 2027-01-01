@@ -101,6 +101,7 @@
 .feed .more a, .side .links a { color: var(--accent); }
 .post h2.prose a:hover { color: var(--accent); }
 .feed .more a:hover, .side .prose a:hover { background: var(--accent); color: var(--paper); }
-/* Subpages: a small link back up to their parent page, above the first post */
-.feed .back.prose { margin: 0 0 2em; font-size: 15px; }
-.feed .back a { color: var(--accent); }
+/* Subpages: breadcrumbs (home / apps / flyers) above the first post; the last one is the page itself */
+.feed .crumbs.prose { max-width: none; margin: 0 0 2em; font-size: 15px; }
+.feed .crumbs a { color: var(--accent); }
+.feed .crumbs span[aria-hidden] { margin: 0 0.5em; opacity: 0.5; }
