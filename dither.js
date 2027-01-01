@@ -29,7 +29,7 @@
     const QUIET_FADE = 0.2; // seconds for the trail to drop to about a third while the mouse is in a quiet area
     // Now and then a shooting star crosses the dithered side (only where a quiet area leaves one, not on phones)
     // seconds between stars, picked at random; ?stars=often to see them every second or two
-    const STAR_EVERY = new URLSearchParams(location.search).has("stars") ? [1, 2.5] : [48, 120];
+    const STAR_EVERY = new URLSearchParams(location.search).has("stars") ? [1, 2.5] : [12, 30];
     const STAR_FADE = 0.5; // seconds for a star's tail to drop to about a third
     const QUIET_FOLLOW = 0.25; // seconds the trail keeps following the mouse into a quiet area, fading as it goes
 
