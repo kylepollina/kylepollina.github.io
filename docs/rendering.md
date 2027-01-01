@@ -74,6 +74,7 @@ Browsers may stop animating an image hidden under a canvas. We tried dithering e
 Set on `<canvas id="dither">`; all off by default, so pages without them are unchanged.
 
 - `data-quiet="selector"`: those areas are plain paper, like prose: no texture or glow. The trail follows the mouse into one for a quarter second (`QUIET_FOLLOW`), fainter as it goes, so it doesn't stop dead at the edge; then it stops drawing and fades out in about 0.2s (`QUIET_FADE`). The home page uses `.feed`.
+- Shooting stars: every 12 to 30 seconds a star streaks across the dithered side, left of a full-height quiet area (so not on phones), and its tail fades over about half a second. It uses its own buffer (`sky`), so the trail's fast fade over the feed doesn't cut it short. Off with reduced motion. Add `?stars=often` to the URL to see one every second or two.
 - `data-quiet-full`: stretch each quiet area to the window's full height and right edge. Skipped when the area starts in the left quarter of the window (phones), where it would cover everything.
 - `data-quiet-edge="hard"`: stop the texture right at the edge instead of fading it.
 - `data-grain`: scale the paper texture (1 as usual, 0 for none).

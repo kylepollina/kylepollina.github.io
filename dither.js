@@ -27,6 +27,10 @@
     const TRAIL_FADE = 1.1; // seconds for the trail to drop to about a third; gone in about 3
     const CLEAR = 12; // how far the plain column fades out past the prose, in dither pixels
     const QUIET_FADE = 0.2; // seconds for the trail to drop to about a third while the mouse is in a quiet area
+    // Now and then a shooting star crosses the dithered side (only where a quiet area leaves one, not on phones)
+    // seconds between stars, picked at random; ?stars=often to see them every second or two
+    const STAR_EVERY = new URLSearchParams(location.search).has("stars") ? [1, 2.5] : [12, 30];
+    const STAR_FADE = 0.5; // seconds for a star's tail to drop to about a third
     const QUIET_FOLLOW = 0.25; // seconds the trail keeps following the mouse into a quiet area, fading as it goes
 
     // A page can recolor the dots and paper per theme: data-ink-light="r,g,b", data-paper-dark="r,g,b" and so on
@@ -77,7 +81,7 @@
     })();
 
     // CELL is screen pixels per dither pixel, rounded so each dot is a whole number of device pixels
-    let CELL, W, H, img, core, halo, small, clean, trail;
+    let CELL, W, H, img, core, halo, small, clean, trail, sky;
     let hoverRects = [];
 
     const LIFTED = "h1, h2, body > nav a";
@@ -101,6 +105,7 @@
         canvas.style.height = `${H * CELL}px`;
         img = ctx.createImageData(W, H);
         trail = new Float32Array(W * H);
+        sky = new Float32Array(W * H);
         clean = new Float32Array(W * H);
         core = null;
         last = null;
@@ -414,6 +419,41 @@
         if (!e.relatedTarget) last = null;
     });
 
+    // A star: a bright head moving in a straight line, leaving dots in sky that fade out behind it
+    let star = null, nextStar = performance.now() + 1000 * (STAR_EVERY[0] < 5 ? 0.5 : 4 + Math.random() * 8);
+    function moveStar(t) {
+        if (!star) {
+            if (reduce || t < nextStar) return;
+            nextStar = t + 1000 * (STAR_EVERY[0] + Math.random() * (STAR_EVERY[1] - STAR_EVERY[0]));
+            // The dithered side: left of the first quiet area that runs the window's height
+            const side = Math.min(...quietRects.filter((q) => q.right === Infinity).map((q) => q.left)) / CELL;
+            if (!isFinite(side) || side < 60) return;
+            const len = side * (0.5 + Math.random() * 0.4);
+            const angle = (0.35 + Math.random() * 0.35) * (Math.random() < 0.5 ? 1 : -1); // down-right or down-left
+            const dx = Math.cos(angle) * Math.sign(angle || 1), dy = Math.abs(Math.sin(angle));
+            const x0 = dx > 0 ? Math.random() * (side - len * dx) : len * -dx + Math.random() * (side - len * -dx);
+            const y0 = Math.random() * H * 0.6;
+            star = { x0, y0, dx, dy, len, t0: t, dur: 550 + Math.random() * 400, at: 0 };
+        }
+        const p = Math.min(1, (t - star.t0) / star.dur);
+        const r = 1.6;
+        // Stamp every dot along the way since the last frame, brightest mid-flight
+        for (let d = star.at; d <= star.len * p; d += 0.5) {
+            const q = d / star.len, k = Math.sin(Math.PI * q) ** 0.6;
+            const cx = star.x0 + star.dx * d, cy = star.y0 + star.dy * d;
+            for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(H - 1, cy + r); y++)
+                for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(W - 1, cx + r); x++) {
+                    const d2 = ((x - cx) ** 2 + (y - cy) ** 2) / (r * r);
+                    if (d2 >= 1) continue;
+                    const v = k * (1 - d2);
+                    const i = y * W + x;
+                    if (v > sky[i]) sky[i] = v;
+                }
+            star.at = d;
+        }
+        if (p >= 1) star = null;
+    }
+
     let lastFrame;
     function frame(t) {
         requestAnimationFrame(frame);
@@ -421,6 +461,8 @@
         const time = reduce ? 0 : t / 1000;
         const dt = lastFrame === undefined ? 0 : Math.min(0.1, (t - lastFrame) / 1000);
         lastFrame = t;
+        moveStar(t);
+        const keepSky = Math.exp(-dt / STAR_FADE);
         const keep = Math.exp(-dt / (inQuiet ? QUIET_FADE : TRAIL_FADE));
         const tick = Math.floor(t / 90);
         const px = img.data;
@@ -450,9 +492,17 @@
                 if (tr > 0.004) {
                     tr *= keep;
                     trail[i] = tr;
-                    lum -= 0.55 * tr;
-                    threshold += tr * 0.6 * twinkle(x, y, tick);
-                } else if (tr) trail[i] = 0;
+                } else if (tr) trail[i] = tr = 0;
+                let sk = sky[i];
+                if (sk > 0.004) {
+                    sk *= keepSky;
+                    sky[i] = sk;
+                } else if (sk) sky[i] = sk = 0;
+                const lit = tr > sk ? tr : sk;
+                if (lit) {
+                    lum -= 0.55 * lit;
+                    threshold += lit * 0.6 * twinkle(x, y, tick);
+                }
 
                 const col = lum < threshold ? INK : PAPER;
                 const p = i * 4;
