@@ -26,6 +26,8 @@
 .post .photos.two { grid-template-columns: repeat(2, 1fr); }
 .post .photos.three { grid-template-columns: repeat(3, 1fr); }
 .post .photos.four { grid-template-columns: repeat(4, 1fr); align-items: start; }
+/* 2x2 at every width, for tall phone screenshots that should read larger than a row of four */
+.post .photos.pairs { grid-template-columns: repeat(2, 1fr); align-items: start; }
 .post .photos.tall { grid-template-columns: repeat(3, 1fr); }
 .post .photos + .body.prose { margin-top: 0; }
 .post .photos figure { margin: 0; }
