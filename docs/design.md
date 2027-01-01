@@ -35,7 +35,7 @@ The theme follows the system setting. These colors live in two places that must 
 **The journal (Dec 2026), on every page.** The home page shows everything; the others show part of it. Chosen for the home page as a journal, so visitors see what Kyle makes without clicking through. Chosen over an index, a tile grid and pastel versions; the mockups (home-a to home-e4.html) are in git history, at commit 163b90e.
 
 - **Left column:** the name in dots, links to the site's pages, a line about Kyle, and links to github and instagram only (no email for now). On wide screens it's sticky, so the name stays in view while the feed scrolls. Its dots are drawn in a canvas inside the `h1`, so it doesn't trail.
-- **Right column, the feed:** one post per project, app or album, newest first. Each post has a date and a small type tag (project, app, photos) in the margin, a solid Fraunces title, a few lines, sometimes three photos, and links out.
+- **Right column, the feed:** one post per project, app or album, newest first. Each post has a date and a small type tag (project, app, photos) on one line above the title, taking no horizontal space (it used to be a 7rem margin column), a solid Fraunces title, a few lines, sometimes three photos, and links out.
 - **The feed is plain paper.** The canvas has `data-quiet=".feed" data-quiet-full`, so the texture, glow and mouse trail stay on the left and fade out softly toward the feed, and the trail fades fast once the mouse moves into the feed. The paper textures behind many small text blocks were what clashed.
 - **Photos on the home page are in full color**, with no dither. Kaleido's videos play on their own.
 - **One accent color**, rust (`#b4471f` light, `#e5895a` dark), for tags, dates, links and title hover. Everything else is ink and paper.
@@ -52,7 +52,7 @@ The theme follows the system setting. These colors live in two places that must 
 
 **No about page** (deleted Dec 2026): the left column says who Kyle is. The font credits went with it.
 
-**Album pages** (like `photography/stereogram.html`): the album's intro as the first post, then each part of the album as a post with a smaller title ("part 1" in the margin) and its photos at their own shapes, in grids of two, three or four.
+**Album pages** (like `photography/stereogram.html`): the album's intro as the first post, then each part of the album as a post with a smaller title ("part 1" above it) and its photos at their own shapes, in grids of two, three or four.
 
 **Pages links:** under the name on every page: home, photography, apps. No about link: the left column already says who Kyle is. The page you're on is rust with a dot and isn't a link. On an album page, photography is marked but stays a link. The name links home.
 

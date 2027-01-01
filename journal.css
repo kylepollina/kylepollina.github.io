@@ -45,9 +45,12 @@
 
 /* Grid columns may shrink below their content (a long line of code), so wide things scroll inside their own box */
 .feed, .post > div { min-width: 0; }
-.post { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1.5rem; padding-bottom: 3.5em; margin-bottom: 3.5em; border-bottom: 1px dotted var(--ink); }
+.post { padding-bottom: 3.5em; margin-bottom: 3.5em; border-bottom: 1px dotted var(--ink); }
 .post:last-child { border-bottom: 0; }
-.post .when.prose { margin: 0.9em 0 0; font-style: italic; font-size: 15px; line-height: 1.4; }
+.post .when.prose { margin: 0 0 0.7em; font-style: italic; font-size: 15px; line-height: 1.4; }
+/* Date and tag sit on one line above the title */
+.post .when br { display: none; }
+.post .when .tag { margin-left: 0.6em; }
 .post h2.prose { max-width: none; margin: 0; color: var(--ink); font: 800 clamp(36px, 4.5vw, 64px)/1 Fraunces, serif; padding-bottom: 0.1em; }
 .post h2.prose a { text-decoration: none; }
 .post h2.prose a:hover { background: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
@@ -80,8 +83,6 @@
   .side h1 { text-align: center; font-size: clamp(48px, 13vw, 80px); }
   .side .links a { display: inline; margin: 0 0.4em; }
   .side .pages a, .side .pages span { margin: 0 0.55em; }
-  .post { grid-template-columns: 1fr; }
-  .post .when.prose { margin: 0 0 0.4em; }
 }
 @media (max-width: 640px) {
   .post .shots, .post .shots.cover { grid-template-columns: 1fr 1fr; }
