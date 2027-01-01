@@ -113,14 +113,17 @@
 .feed .crumbs span[aria-hidden] { margin: 0 0.5em; opacity: 0.5; }
 /* A photo of Kyle above the bio, as a rounded square */
 .side .me.prose { display: block; max-width: none; width: 11rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14%; margin: 1.4em 0 0; }
-/* Wide screens: the same header as on phones, in the sticky left column: the photo on the left; the name on one
-   line, the line about me and the pages beside it. No github or instagram for now */
+/* Wide screens: the same header as on phones, in a sticky left column a third of the page wide: the photo on the left;
+   the name on one line, the line about me and the pages beside it. The header scales with the column (cqi), so the
+   name always fills it. No github or instagram for now */
 @media (min-width: 861px) {
-  .layout { grid-template-columns: 25rem 1fr; gap: 4.5rem; }
-  .side { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "me name" "me bio" "me pages"; column-gap: 1.1rem; align-items: end; }
-  .side h1 { grid-area: name; font-size: 46px; white-space: nowrap; }
-  .side .me.prose { grid-area: me; width: 7rem; margin: 0; align-self: center; }
+  .layout { max-width: 110rem; grid-template-columns: 1fr 2fr; gap: 4.5rem; }
+  .side { container-type: inline-size; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "me name" "me bio" "me pages"; column-gap: 0; align-items: end; }
+  /* "kyle pollina" is about 4.9em wide, and the photo and gap take 34cqi: the rest is the name's */
+  .side h1 { grid-area: name; font-size: calc(66cqi / 4.95); white-space: nowrap; }
+  .side .me.prose { grid-area: me; width: 30cqi; margin: 0 4cqi 0 0; align-self: center; }
   .side > div.prose { grid-area: bio; margin: 0.5em 0 0; }
+  .side > div.prose, .side .pages.prose { font-size: clamp(14px, 3.9cqi, 20px); }
   .side > div.prose p { margin: 0; }
   .side .pages.prose { grid-area: pages; margin: 0.2em 0 0; align-self: start; }
   .side .links { display: none; }

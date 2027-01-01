@@ -27,6 +27,7 @@
     const TRAIL_FADE = 1.1; // seconds for the trail to drop to about a third; gone in about 3
     const CLEAR = 12; // how far the plain column fades out past the prose, in dither pixels
     const QUIET_FADE = 0.2; // seconds for the trail to drop to about a third while the mouse is in a quiet area
+    const QUIET_FOLLOW = 0.25; // seconds the trail keeps following the mouse into a quiet area, fading as it goes
 
     // A page can recolor the dots and paper per theme: data-ink-light="r,g,b", data-paper-dark="r,g,b" and so on
     // on the canvas. Keep the page's --ink and --paper in step with them
@@ -374,22 +375,30 @@
         return ((n ^ (n >>> 16)) & 1023) / 1023 - 0.5;
     };
     let last = null;
-    const stamp = (cx, cy) => {
+    const stamp = (cx, cy, k = 1) => {
         const r = TRAIL_RADIUS;
         for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(H - 1, cy + r); y++) {
             for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(W - 1, cx + r); x++) {
                 const d2 = ((x - cx) ** 2 + (y - cy) ** 2) / (r * r);
                 if (d2 >= 1) continue;
-                const v = Math.exp(-d2 * 3) * (1 - d2);
+                const v = k * Math.exp(-d2 * 3) * (1 - d2);
                 const i = y * W + x;
                 if (v > trail[i]) trail[i] = v;
             }
         }
     };
-    let inQuiet = false;
+    // quietSince: when the mouse went into a quiet area. For QUIET_FOLLOW seconds after, the trail keeps following
+    // it, fainter as it goes, so it doesn't stop dead at the edge
+    let inQuiet = false, wasQuiet = false, quietSince = 0;
     addEventListener("pointermove", (e) => {
         if (!trail) return;
-        inQuiet = quietRects.some((q) => e.clientX >= q.left && e.clientX < q.right && e.clientY >= q.top && e.clientY < q.bottom);
+        const quiet = quietRects.some((q) => e.clientX >= q.left && e.clientX < q.right && e.clientY >= q.top && e.clientY < q.bottom);
+        const now = performance.now();
+        if (quiet && !wasQuiet) quietSince = now;
+        wasQuiet = quiet;
+        const k = quiet ? 1 - (now - quietSince) / 1000 / QUIET_FOLLOW : 1;
+        // The fast fade starts once the trail has stopped following
+        inQuiet = k <= 0;
         if (inQuiet) {
             last = null;
             return;
@@ -398,7 +407,7 @@
         // Stamp along the path so a fast swipe draws a line, not dots
         const [ax, ay] = last || p;
         const steps = Math.max(1, Math.ceil(Math.hypot(p[0] - ax, p[1] - ay) / (TRAIL_RADIUS / 3)));
-        for (let s = 1; s <= steps; s++) stamp(ax + ((p[0] - ax) * s) / steps, ay + ((p[1] - ay) * s) / steps);
+        for (let s = 1; s <= steps; s++) stamp(ax + ((p[0] - ax) * s) / steps, ay + ((p[1] - ay) * s) / steps, k);
         last = p;
     });
     document.addEventListener("pointerout", (e) => {
