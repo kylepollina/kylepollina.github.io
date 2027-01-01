@@ -135,5 +135,5 @@
 /* With some posts hidden (a tag view), the last one showing has no rule under it */
 .feed > .post:not(:has(~ .post:not([hidden]))) { border-bottom: 0; }
 /* Photos, gifs and videos get slightly rounded corners (app icons keep their own shape) */
-.post .photos img, .post video, .post .shots > *, .favorites img { border-radius: 6px; }
+.post .photos img, .post video, .post .shots > *, .favorites img { border-radius: 12px; }
 .post .shots > * { overflow: hidden; }
