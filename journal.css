@@ -34,7 +34,7 @@
 .post video.wide { display: block; width: 100%; height: auto; margin-top: 1.4em; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
 
 /* App pages: the app's icon beside its title, a list of features, and install commands */
-.post .app-title, .post .app-title a { display: flex; align-items: center; gap: 0.35em; }
+.post .app-title, .post .app-title a { display: flex; align-items: center; gap: 0.175em; }
 .post .app-title img { width: 0.95em; height: 0.95em; flex: none; }
 .post .features.prose { max-width: 40em; margin: 1em 0 0; }
 .post .features dt { margin-top: 1.1em; font: 800 22px/1.2 Fraunces, serif; }
@@ -47,7 +47,7 @@
 .feed, .post > div { min-width: 0; }
 .post { padding-bottom: 3.5em; margin-bottom: 2.2em; border-bottom: 1px dotted var(--ink); }
 .post:last-child { border-bottom: 0; }
-.post .when.prose { margin: 0 0 1.4em; font-style: italic; font-size: 15px; line-height: 1.4; }
+.post .when.prose { margin: 0 0 2em; font-style: italic; font-size: 15px; line-height: 1.4; }
 /* Date and tag sit on one line above the title */
 .post .when br { display: none; }
 .post .when .tag { margin-left: 0.6em; }
