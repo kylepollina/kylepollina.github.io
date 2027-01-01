@@ -29,7 +29,7 @@
 .post .photos.tall { grid-template-columns: repeat(3, 1fr); }
 .post .photos + .body.prose { margin-top: 0; }
 .post .photos figure { margin: 0; }
-.post .photos figcaption { margin-top: 0.5em; font-size: 14px; line-height: 1.5; font-style: italic; color: var(--ink); }
+.post .photos figcaption { max-width: none; margin: 0.5em 0 0; font-size: 14px; line-height: 1.5; font-style: italic; color: var(--ink); }
 .post .photos.one { grid-template-columns: 1fr; }
 .post video.wide { display: block; width: 100%; height: auto; margin-top: 1.4em; background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
 
