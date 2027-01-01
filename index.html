@@ -12,7 +12,7 @@
             rel="stylesheet"
         />
         <link rel="stylesheet" href="site.css" />
-        <link rel="stylesheet" href="journal.css?v=2027-01-01e" />
+        <link rel="stylesheet" href="journal.css?v=2027-01-01f" />
     </head>
 
     <body>
@@ -26,7 +26,13 @@
                     ><a href="apps.html">apps</a>
                 </p>
                 <div class="prose">
-                    <img class="me" src="me.webp" alt="Kyle at a café table, smiling" width="480" height="480">
+                    <img
+                        class="me"
+                        src="me.webp"
+                        alt="Kyle at a café table, smiling"
+                        width="480"
+                        height="480"
+                    />
                     <p>Based in Chicago, Illinois.</p>
                     <p class="links">
                         <a href="https://github.com/kylepollina">github</a
@@ -40,7 +46,7 @@
             <div class="feed">
                 <article class="post">
                     <p class="when prose">
-                        dec 2026<br /><span class="tag">project</span>
+                        dec 2026<br /><a class="tag" href="index.html?tag=project">project</a>
                     </p>
                     <div>
                         <h2 class="prose">
@@ -80,7 +86,7 @@
                 </article>
                 <article class="post">
                     <p class="when prose">
-                        nov 2026<br /><span class="tag">app</span>
+                        nov 2026<br /><a class="tag" href="apps.html">app</a>
                     </p>
                     <div>
                         <h2 class="prose app-title">
@@ -105,7 +111,7 @@
                 </article>
                 <article class="post">
                     <p class="when prose">
-                        nov 2026<br /><span class="tag">app</span>
+                        nov 2026<br /><a class="tag" href="apps.html">app</a>
                     </p>
                     <div>
                         <h2 class="prose app-title">
@@ -133,7 +139,7 @@
                 </article>
                 <article class="post">
                     <p class="when prose">
-                        oct 2026<br /><span class="tag">app</span>
+                        oct 2026<br /><a class="tag" href="apps.html">app</a>
                     </p>
                     <div>
                         <h2 class="prose app-title">
@@ -192,7 +198,7 @@
                 </article>
                 <article class="post">
                     <p class="when prose">
-                        sep 2026<br /><span class="tag">photos</span>
+                        sep 2026<br /><a class="tag" href="photography.html">photos</a>
                     </p>
                     <div>
                         <h2 class="prose">
@@ -220,15 +226,13 @@
                             />
                         </div>
                         <p class="more prose">
-                            <a href="photography/stereogram.html"
-                                >see the whole album →</a
-                            >
+                            <a href="photography/stereogram.html">see more →</a>
                         </p>
                     </div>
                 </article>
                 <article class="post">
                     <p class="when prose">
-                        sep 2021<br /><span class="tag">app</span>
+                        sep 2021<br /><a class="tag" href="apps.html">app</a>
                     </p>
                     <div>
                         <h2 class="prose">
@@ -252,6 +256,28 @@
                 </article>
             </div>
         </main>
+        <!-- ?tag=project (or any tag) shows only the posts with that tag, with a link back to everything.
+             Runs before dither.js so the dots are laid out for the filtered feed -->
+        <script>
+            (() => {
+                const tag = new URLSearchParams(location.search).get("tag");
+                if (!tag) return;
+                const feed = document.querySelector(".feed");
+                for (const post of feed.querySelectorAll(":scope > .post"))
+                    post.hidden = post.querySelector(".tag")?.textContent.trim() !== tag;
+                const note = document.createElement("p");
+                note.className = "crumbs prose";
+                note.append("only ");
+                const t = document.createElement("span");
+                t.className = "tag";
+                t.textContent = tag;
+                const all = document.createElement("a");
+                all.href = "index.html";
+                all.textContent = "show everything";
+                note.append(t, " posts · ", all);
+                feed.prepend(note);
+            })();
+        </script>
         <script src="dither.js?v=2027-01-01"></script>
     </body>
 </html>

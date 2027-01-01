@@ -110,3 +110,8 @@
 /* A photo of Kyle above the bio, as a rounded square */
 .side .me { display: block; width: 11rem; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14%; margin: 0 0 1em; }
 @media (max-width: 860px) { .side .me { width: 9rem; margin: 0 auto 1em; } }
+/* Tags are links to their section; hovering inverts them like the other rust links */
+.feed a.tag { text-decoration: none; }
+.feed a.tag:hover, .feed a.tag:focus-visible { background: var(--accent); color: var(--paper); }
+/* With some posts hidden (a tag view), the last one showing has no rule under it */
+.feed > .post:not(:has(~ .post:not([hidden]))) { border-bottom: 0; }
