@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>projects · kyle pollina</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/journal.css?v=2027-01-01o">
+</head>
+
+<body>
+  <!-- The same journal as the home page, with only the projects, newest first -->
+  <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
+  <main class="layout">
+    <aside class="side">
+      <h1><a href="/">kyle pollina</a></h1>
+      <p class="pages prose"><a href="/">home</a><a href="/photography/">photography</a><a href="/apps/">apps</a><span aria-current="page">projects</span></p>
+      <img class="me prose" src="/me.webp" alt="Kyle at a café table, smiling" width="480" height="480">
+      <div class="prose">
+        <p>Based in Chicago, Illinois.</p>
+        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
+      </div>
+    </aside>
+
+    <div class="feed">
+                <article class="post">
+                    <p class="when prose">
+                        dec 2026<br /><a
+                            class="tag"
+                            href="/projects/"
+                            >project</a
+                        >
+                    </p>
+                    <div>
+                        <h2 class="prose">
+                            <a href="https://www.pollina.dev/wholeearth/"
+                                >whole earth clippings</a
+                            >
+                        </h2>
+                        <div class="body prose">
+                            <p>
+                                Clippings and book reviews taken from the Whole
+                                Earth Catalog magazines and their supplementals.
+                            </p>
+                        </div>
+                        <div class="shots cover">
+                            <img
+                                src="https://whole-earth-clippings.fly.dev/wholeearth/media/pages/1977-09-coevolution-quarterly-fall/p001.webp"
+                                alt="Cover of CoEvolution Quarterly, fall 1977"
+                                loading="lazy"
+                            /><img
+                                src="https://whole-earth-clippings.fly.dev/wholeearth/media/pages/1968-09-fall/p001.webp"
+                                alt="Cover of the first Whole Earth Catalog, fall 1968: the Earth seen from space"
+                                loading="lazy"
+                            /><img
+                                src="https://whole-earth-clippings.fly.dev/wholeearth/media/pages/1983-06-coevolution-quarterly-summer/p100.webp"
+                                alt="A page from CoEvolution Quarterly, summer 1983: New Age Computer Heresy"
+                                loading="lazy"
+                            />
+                        </div>
+                        <p class="more prose">
+                            <a href="https://www.pollina.dev/wholeearth/"
+                                >the clippings →</a
+                            ><a href="https://www.pollina.dev/wholeearth/books"
+                                >the books →</a
+                            >
+                        </p>
+                    </div>
+                </article>
+    </div>
+  </main>
+  <script src="/dither.js?v=2027-01-01e"></script>
+</body>
+
+</html>

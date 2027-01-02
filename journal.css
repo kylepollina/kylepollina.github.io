@@ -11,7 +11,9 @@
 
 /* The site's pages, right under the name. The one you're on is marked and isn't a link */
 .side .pages.prose { margin-top: 1em; font-size: 16px; }
-.side .pages a, .side .pages span { margin-right: 0.9em; white-space: nowrap; }
+/* The links wrap onto a second line when the column is narrow (there are no spaces between them to break on) */
+.side .pages.prose { display: flex; flex-wrap: wrap; column-gap: 0.9em; }
+.side .pages a, .side .pages span { white-space: nowrap; }
 .side .pages a { color: var(--ink); }
 .side .pages span, .side .pages a.here { color: var(--accent); }
 .side .pages span::before, .side .pages a.here::before { content: "● "; font-size: 0.6em; vertical-align: 0.25em; }

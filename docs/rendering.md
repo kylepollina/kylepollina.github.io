@@ -9,7 +9,7 @@ How the dithered pages work, the constraints that shaped them, and how to test t
 | `site.css` | Shared styles, colors, prose and photo rules |
 | `dither.js` | The page surface: headings, paper, band, trail |
 | `photos.js` | Each `figure.photo`: dither, color, video |
-| `index.html`, `photography.html`, `apps.html` | Hand-written pages in the root, sharing `journal.css` |
+| `index.html`, `apps/`, `photography/`, `projects/` | Hand-written pages, each a folder's `index.html` so addresses have no `.html`, sharing `journal.css`. Links inside them are absolute (`/apps/flyers/`, `/site.css`) |
 | `apps/NAME.html`, `apps/NAME/` | A page per app and its screenshots |
 | `photography/*.html` | Album pages, loading `../site.css` and friends |
 

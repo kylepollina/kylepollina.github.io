@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>stereogram · kyle pollina</title>
+        <link rel="icon" type="image/png" href="/favicon.png" />
+        <!-- Fraunces, SIL Open Font License: https://fonts.google.com/specimen/Fraunces -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/site.css" />
+        <link rel="stylesheet" href="/journal.css?v=2027-01-01o" />
+    </head>
+
+    <body>
+        <!-- An album page in the journal: the album's intro, then its three parts as posts, every photo in color -->
+        <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
+        <main class="layout">
+            <aside class="side">
+                <h1><a href="/">kyle pollina</a></h1>
+                <p class="pages prose">
+                    <a href="/">home</a
+                    ><a class="here" href="/photography/">photography</a
+                    ><a href="/apps/">apps</a><a href="/projects/">projects</a>
+                </p>
+                <img class="me prose" src="/me.webp" alt="Kyle at a café table, smiling" width="480" height="480">
+                <div class="prose">
+                    <p>Based in Chicago, Illinois.</p>
+                    <p class="links">
+                        <a href="https://github.com/kylepollina">github</a
+                        ><a href="https://www.instagram.com/kylepollina/"
+                            >instagram</a
+                        >
+                    </p>
+                </div>
+            </aside>
+
+            <div class="feed">
+                <nav class="crumbs prose" aria-label="breadcrumb">
+                    <a href="/">home</a
+                    ><span aria-hidden="true">/</span
+                    ><a href="/photography/">photography</a
+                    ><span aria-hidden="true">/</span
+                    ><span aria-current="page">stereogram</span>
+                </nav>
+                <article class="post intro">
+                    <p class="when prose">
+                        sep 2026<br /><a class="tag" href="/photography/">album</a>
+                    </p>
+                    <div>
+                        <h2 class="prose">stereogram</h2>
+                        <div class="body prose">
+                            <p>
+                                Building a stereo adapter for my camera, and
+                                some custom software to animate the images.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post">
+                    <p class="when prose">part 1</p>
+                    <div>
+                        <h3 class="prose">the camera</h3>
+                        <div class="body prose">
+                            <p>
+                                First buy a disposable camera. Make sure to take
+                                photos with your friends!
+                            </p>
+                        </div>
+                        <div class="photos three">
+                            <img
+                                src="/photography/stereogram/disposable-00.jpg"
+                                width="1600"
+                                height="1067"
+                                alt="The sun setting between dark trees under heavy clouds"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/disposable-1.jpg"
+                                width="1600"
+                                height="1067"
+                                alt="Hands toasting drinks over a blanket and a hand of cards"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/disposable-5.jpg"
+                                width="1600"
+                                height="1067"
+                                alt="Someone playing guitar in front of a tapestry of a sun over waves"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/disposable-10.jpg"
+                                width="1600"
+                                height="1067"
+                                alt="Someone sitting on a fallen log in a sunlit forest"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/disposable-14.jpg"
+                                width="1600"
+                                height="1067"
+                                alt="White tents and wildflowers in a field"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/disposable-24.jpg"
+                                width="1600"
+                                height="1067"
+                                alt="Three friends smiling at a campground"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/disposable-25.jpg"
+                                width="1600"
+                                height="1067"
+                                alt="Colorful tents under willow trees"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="body prose">
+                            <p>
+                                Next take the camera apart for its lenses. Use
+                                blunt force, they don't make these things easy
+                                access.
+                            </p>
+                        </div>
+                        <div class="photos tall">
+                            <img
+                                src="/photography/stereogram/img_1380.jpg"
+                                width="1200"
+                                height="1600"
+                                alt="A Fujifilm QuickSnap disposable camera next to the printed mount"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/img_1377.jpg"
+                                width="1200"
+                                height="1600"
+                                alt="The disposable camera taken apart"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="body prose">
+                            <p>
+                                Get the 3D printed adapter made. I had this made
+                                many years ago and had been holding onto it all
+                                this time. I don't know where I got the files,
+                                but they exist online so look them up.
+                            </p>
+                        </div>
+                        <div class="photos tall">
+                            <img
+                                src="/photography/stereogram/img_1381.jpg"
+                                width="1200"
+                                height="1600"
+                                alt="The mount with three lenses in it"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/img_1382.jpg"
+                                width="1200"
+                                height="1600"
+                                alt="The back of the mount, with dividers between the lenses"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/img_1383.jpg"
+                                width="1200"
+                                height="1600"
+                                alt="The mount on a Sony camera"
+                                loading="lazy"
+                            />
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post">
+                    <p class="when prose">part 2</p>
+                    <div>
+                        <h3 class="prose">the image(s)</h3>
+                        <div class="body prose">
+                            <p>
+                                The camera will project 3 images onto the frame,
+                                all from the different perspectives of the
+                                lenses. These are kind of already cool on their
+                                own.
+                            </p>
+                        </div>
+                        <div class="photos two">
+                            <img
+                                src="/photography/stereogram/dsc06189.jpg"
+                                width="1800"
+                                height="1200"
+                                alt="Pink roses in a hedge, three times over"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06190.jpg"
+                                width="1800"
+                                height="1200"
+                                alt="Purple flowers, three times over"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06202.jpg"
+                                width="1800"
+                                height="1200"
+                                alt="An elevated train platform, three times over"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06254.jpg"
+                                width="1800"
+                                height="1200"
+                                alt="A building and parked cars, three times over"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06292.jpg"
+                                width="1800"
+                                height="1200"
+                                alt="Trees over a path, three times over"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06291.jpg"
+                                width="1800"
+                                height="1200"
+                                alt="A fallen tree in the woods, three times over"
+                                loading="lazy"
+                            />
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post">
+                    <p class="when prose">part 3</p>
+                    <div>
+                        <h3 class="prose">wiggles</h3>
+                        <div class="body prose">
+                            <p>
+                                I (had Claude) put together some software to cut
+                                the images up and animate them. Make sure to
+                                orient each of the images around an origin
+                                point, like a flower that can be seen in all
+                                three perspectives. Otherwise the wiggles won't
+                                line up if the adapter isn't perfectly
+                                horizontal.
+                            </p>
+                        </div>
+                        <div class="photos four">
+                            <img
+                                src="/photography/stereogram/dsc06188-wiggle.webp"
+                                width="600"
+                                height="1486"
+                                alt="A pink rose"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06189-wiggle.webp"
+                                width="600"
+                                height="1281"
+                                alt="Pink roses in a hedge"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06192-wiggle.webp"
+                                width="600"
+                                height="1238"
+                                alt="Hydrangeas"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06187-wiggle.webp"
+                                width="600"
+                                height="1217"
+                                alt="Roses and climbing vines by a red house"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06226-wiggle.webp"
+                                width="600"
+                                height="1211"
+                                alt="Inside a train car"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06260-wiggle.webp"
+                                width="600"
+                                height="1230"
+                                alt="A car on a city street"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06290-wiggle.webp"
+                                width="600"
+                                height="1292"
+                                alt="White and purple asters"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06287-wiggle.webp"
+                                width="600"
+                                height="1271"
+                                alt="Asters and goldenrod under a tree"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06255-wiggle.webp"
+                                width="600"
+                                height="1196"
+                                alt="The Swift Tavern sign"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06282-wiggle.webp"
+                                width="600"
+                                height="1328"
+                                alt="Goldenrod and foxglove"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06276-wiggle.webp"
+                                width="600"
+                                height="1279"
+                                alt="Purple and yellow flowers"
+                                loading="lazy"
+                            />
+                            <img
+                                src="/photography/stereogram/dsc06291-wiggle.webp"
+                                width="600"
+                                height="1189"
+                                alt="A tree against the sky"
+                                loading="lazy"
+                            />
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </main>
+        <script src="/dither.js?v=2027-01-01e"></script>
+    </body>
+</html>

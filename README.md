@@ -12,7 +12,7 @@ npm run serve                         # serve.py on http://localhost:8500, with 
 
 ## Layout
 
-- `index.html`, `photography.html`, `apps.html`, `photography/` — hand-written pages in the journal layout (`journal.css`), with `site.css` and `dither.js`
+- `index.html`, `apps/index.html`, `photography/index.html`, `projects/index.html` and the pages under them (`apps/flyers/index.html`, `photography/stereogram/index.html`, …) — hand-written pages in the journal layout (`journal.css`), with `site.css` and `dither.js`. Each page is a folder's `index.html`, so addresses have no `.html` (`/apps/`, `/apps/flyers/`); the old `.html` addresses are small redirect pages
 - `fonts/`, `favicon.png` — shared with the old site
 - `docs/` — specs for the look, the rendering and adding albums
 - `scripts/favorites.py` — updates `photography/favorites/` from the hearted photos in Apple Photos, for the photography page

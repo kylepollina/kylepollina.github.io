@@ -11,8 +11,8 @@ The recipe for getting photos onto the site. Commands run from the repo root and
    ```
 3. Process the media into `photography/NAME/`.
 4. **Confirm no location data is left** (below).
-5. Write `photography/NAME.html`, copying `photography/stereogram.html` (the journal layout: intro post, then a post per part).
-6. Add a post to `photography.html`, newest album first, and one to `index.html`.
+5. Write `photography/NAME/index.html` (the album's photos folder), copying `photography/stereogram/index.html` (the journal layout: intro post, then a post per part). Use absolute links, like `/photography/NAME/photo.jpg`.
+6. Add a post to `photography/index.html`, newest album first, and one to `index.html`, linking to `/photography/NAME/`.
 7. Check on desktop and phone, in light and dark.
 
 ## Privacy: strip location first
@@ -60,7 +60,7 @@ Copy the closest existing page. Paths are relative to `photography/`.
 
 | Page | Layout | Good for |
 |---|---|---|
-| `stereogram.html` | Titled sections | A project with a story |
+| `stereogram/` | Titled sections | A project with a story |
 
 Give every img its real `width` and `height` so the shape is known before it loads, and write real alt text. Find a size with `magick identify -format '%wx%h\n' FILE`.
 

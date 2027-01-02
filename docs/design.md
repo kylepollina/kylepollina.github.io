@@ -48,11 +48,11 @@ The theme follows the system setting. These colors live in two places that must 
 
 **Apps:** only the app posts, the same as on the home page. Leave photos out of a post for an app that only has screenshots (like Stackies), since those aren't nice pictures. A post's title links to the app's own page here, with its GitHub link beside it.
 
-**App pages** (`apps/flyers.html`, `apps/stackies.html`, `apps/kaleido.html`, Jan 2027): each app gets a page in the journal instead of a landing page of its own design. The intro post has the app's icon beside its title, the pitch, a line of requirements, one big screenshot or video, and links to install and GitHub. Then posts for how it works, features (a list: a Fraunces name, then a line), screenshots with captions, and install (the build commands in a box). Screenshots are fine here; this is where they belong. The words come from the old landing pages in each app's `docs/` folder. Flyers is the exception (Jan 2027): only the intro post, in Kyle's own words, with four iPhone screenshots of real flyers in a row.
+**App pages** (`/apps/flyers/`, `/apps/stackies/`, `/apps/kaleido/`, Jan 2027): each app gets a page in the journal instead of a landing page of its own design. The intro post has the app's icon beside its title, the pitch, a line of requirements, one big screenshot or video, and links to install and GitHub. Then posts for how it works, features (a list: a Fraunces name, then a line), screenshots with captions, and install (the build commands in a box). Screenshots are fine here; this is where they belong. The words come from the old landing pages in each app's `docs/` folder. Flyers is the exception (Jan 2027): only the intro post, in Kyle's own words, with four iPhone screenshots of real flyers in a row.
 
 **No about page** (deleted Dec 2026): the left column says who Kyle is. The font credits went with it.
 
-**Album pages** (like `photography/stereogram.html`): the album's intro as the first post, then each part of the album as a post with a smaller title ("part 1" above it) and its photos at their own shapes, in grids of two, three or four.
+**Album pages** (like `/photography/stereogram/`): the album's intro as the first post, then each part of the album as a post with a smaller title ("part 1" above it) and its photos at their own shapes, in grids of two, three or four.
 
 **Pages links:** under the name on every page: home, photography, apps. No about link: the left column already says who Kyle is. The page you're on is rust with a dot and isn't a link. On an album page, photography is marked but stays a link. The name links home.
 

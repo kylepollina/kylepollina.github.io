@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>apps · kyle pollina</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@144,800&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/journal.css?v=2027-01-01o">
+</head>
+
+<body>
+  <!-- The same journal as the home page, with only the apps, newest first -->
+  <canvas id="dither" data-quiet=".feed" data-quiet-full></canvas>
+  <main class="layout">
+    <aside class="side">
+      <h1><a href="/">kyle pollina</a></h1>
+      <p class="pages prose"><a href="/">home</a><a href="/photography/">photography</a><span aria-current="page">apps</span><a href="/projects/">projects</a></p>
+      <img class="me prose" src="/me.webp" alt="Kyle at a café table, smiling" width="480" height="480">
+      <div class="prose">
+        <p>Based in Chicago, Illinois.</p>
+        <p class="links"><a href="https://github.com/kylepollina">github</a><a href="https://www.instagram.com/kylepollina/">instagram</a></p>
+      </div>
+    </aside>
+
+    <div class="feed">
+      <article class="post">
+        <p class="when prose">nov 2026<br><a class="tag" href="/apps/">app</a></p>
+        <div>
+          <h2 class="prose app-title"><a href="/apps/flyers/"><img src="/apps/flyers/icon.png" alt="">flyers</a></h2>
+          <div class="body prose"><p>Take a photo of a flyer, and the event lands on your calendar. Runs quietly from the menu bar.</p></div>
+          <p class="more prose"><a href="/apps/flyers/">more about flyers →</a><a href="https://github.com/kylepollina/flyer-calendar">github →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">nov 2026<br><a class="tag" href="/apps/">app</a></p>
+        <div>
+          <h2 class="prose app-title"><a href="/apps/stackies/"><img src="/apps/stackies/icon.png" alt="">stackies</a></h2>
+          <div class="body prose"><p>Small sticky notes for your desktop, with checklists and focus timers.</p></div>
+          <p class="more prose"><a href="/apps/stackies/">more about stackies →</a><a href="https://github.com/kylepollina/stackies">github →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">oct 2026<br><a class="tag" href="/apps/">app</a></p>
+        <div>
+          <h2 class="prose app-title"><a href="/apps/kaleido/"><img src="/apps/kaleido/icon.png" alt="">kaleido</a></h2>
+          <div class="body prose"><p>Reimagine your photos. Turn them into a digital kaleidoscope wallpaper.</p></div>
+          <div class="shots"><video src="/photography/kaleido/compare-dahlia.mp4" poster="photography/kaleido/compare-dahlia-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a dahlia photo"></video><video src="/photography/kaleido/compare-grevillea.mp4" poster="photography/kaleido/compare-grevillea-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a grevillea photo"></video><video src="/photography/kaleido/compare-trees.mp4" poster="photography/kaleido/compare-trees-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Kaleido playing a photo of autumn trees"></video></div>
+          <p class="more prose"><a href="/apps/kaleido/">more about kaleido →</a><a href="https://github.com/kylepollina/kaleido">github →</a></p>
+        </div>
+      </article>
+      <article class="post">
+        <p class="when prose">sep 2021<br><a class="tag" href="/apps/">app</a></p>
+        <div>
+          <h2 class="prose"><a href="https://github.com/kylepollina/objexplore">objexplore</a></h2>
+          <div class="body prose"><p>An interactive explorer for Python objects, right in your terminal. Use it while debugging, or to find your way around a new library.</p></div>
+          <p class="more prose"><a href="https://github.com/kylepollina/objexplore">github.com/kylepollina/objexplore →</a></p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="/dither.js?v=2027-01-01e"></script>
+</body>
+
+</html>
